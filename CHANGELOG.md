@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to the brand kit. Versions follow semantic versioning: patch for fixes that change no token value, minor for new tokens or changed values, major for renamed or removed tokens or a changed logo. Pin by tag (`v1.0.0`) or by major (`v1`).
+
+## [1.0.0] - 2026-12-09
+
+First release ([Program #1](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/issues/1)).
+
+### Added
+
+- Brand decisions 0001-0005: palette, logo and name, typography, themes and accessibility, enforcement (`decisions/`).
+- Design tokens: `tokens/tokens.json` (source), generated `tokens/tokens.css` (light and dark themes following the system setting, overridable with `.light`/`.dark` or `data-theme`; reduced-motion and forced-colours support) and `tokens/tokens.flat.json`.
+- Colour guidelines with generated palette, semantic token and contrast tables: 102 text/background pairs, all meeting WCAG 2.2 AA in both themes (lowest 4.51:1).
+- Logo: the teal "P" mark (unchanged), single-colour versions, horizontal and stacked lockups for dark and light backgrounds, PNG exports and SHA-256 checksums.
+- Fonts: Space Grotesk, DM Sans and IBM Plex Mono (SIL OFL 1.1) with `fonts/fonts.css` and metric-matched fallbacks.
+- Guidelines: typography, name and usage, voice and tone (with words to avoid), boilerplate (24, 50 and 99 words), imagery.
+- Reusable `brand-check` workflow and script (checks `colour`, `font`, `font-host`, `logo`, `tokens-pin`, `agents`; warn and enforce modes; per-repository `.brand-check.yml` with expiring exceptions), templates for adopting repositories, the kit's own CI, and a release workflow that opens pin-bump pull requests.
+- `AGENTS.md`, `llms.txt`, `CODEOWNERS`.
+
+### Based on
+
+- The draft brand kit in `pick-your-ai-marketing` PR #1 by @lmvdz.
+- The website's approved design (`pick-your-ai-website` `src/styles/mock.css`, `index.css`, `fonts.css`) and the organization assets in `Pick-Your-AI/.github` `assets/`.
