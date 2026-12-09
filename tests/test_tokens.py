@@ -79,6 +79,9 @@ class TokensTest(unittest.TestCase):
             "@media (forced-colors: active)",
         ):
             self.assertIn(selector, css)
+        # Forced colours must outrank every theme selector (:root.light is 0,2,0; the system-light
+        # block is 0,3,0; a nested [data-theme="dark"] is 0,1,0).
+        self.assertIn("@media (forced-colors: active) {\n  :root:root:root:root,\n  [data-theme][data-theme] {", css)
         self.assertIn("--color-bg: #080e16;", css)
         self.assertIn("--color-bg: #f4f8f7;", css)
         self.assertIn('--font-body: "DM Sans", "DM Sans Fallback", system-ui, sans-serif;', css)
