@@ -1,0 +1,119 @@
+# Publishes a release when a vX.Y.Z tag is pushed, moves the major tag, and opens
+# pin-bump pull requests in every repository in adopters.json (issues #17 and #23).
+#
+# The pin-bump job needs a GitHub App installed on the adopting repositories with
+# contents and pull-requests write access: set the repository variable BRAND_KIT_APP_ID and
+# the secret BRAND_KIT_APP_PRIVATE_KEY (organization owner action). Without them it is skipped.
+name: release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      repos: ${{ steps.meta.outputs.repos }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r scripts/requirements.txt
+      - id: meta
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "major=${version%%.*}" >> "$GITHUB_OUTPUT"
+          echo "repos=$(python -c 'import json; print(json.dumps(json.load(open("adopters.json"))["repositories"]))')" >> "$GITHUB_OUTPUT"
+      - name: Verify the tag, the kit and the tests
+        run: |
+          python scripts/check_kit.py --release "$GITHUB_REF_NAME"
+          python scripts/build_tokens.py --check
+          python -m unittest discover -s tests
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          python scripts/check_kit.py --notes "$VERSION" > notes.md
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists"
+          else
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+          fi
+      - name: Move the major tag
+        env:
+          MAJOR: ${{ steps.meta.outputs.major }}
+        run: |
+          git tag -f "v$MAJOR" "$GITHUB_SHA"
+          git push -f origin "refs/tags/v$MAJOR"
+
+  pin-bump:
+    needs: release
+    if: ${{ vars.BRAND_KIT_APP_ID != '' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        repo: ${{ fromJSON(needs.release.outputs.repos) }}
+    steps:
+      - id: app
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ vars.BRAND_KIT_APP_ID }}
+          private-key: ${{ secrets.BRAND_KIT_APP_PRIVATE_KEY }}
+          owner: Pick-Your-AI
+          repositories: ${{ matrix.repo }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: .brand-kit
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Pick-Your-AI/${{ matrix.repo }}
+          token: ${{ steps.app.outputs.token }}
+          path: target
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r .brand-kit/scripts/requirements.txt
+      - name: Update vendored kit files and open a pull request
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          VERSION: ${{ needs.release.outputs.version }}
+          REPO: ${{ matrix.repo }}
+        run: |
+          python .brand-kit/scripts/vendor.py --repo target --kit .brand-kit
+          cd target
+          if git diff --quiet; then
+            echo "Pick-Your-AI/$REPO is already on v$VERSION"
+            exit 0
+          fi
+          branch="brand-kit/v$VERSION"
+          git switch -c "$branch"
+          git -c user.name="pick-your-ai-brand-kit[bot]" -c user.email="brand-kit@users.noreply.github.com" \
+            commit -am "Update brand kit to v$VERSION"
+          git push -f origin "$branch"
+          {
+            echo "Updates the vendored [Pick Your AI brand kit](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit) files to [v$VERSION](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/releases/tag/v$VERSION)."
+            echo
+            echo "## Changelog"
+            echo
+            python ../.brand-kit/scripts/check_kit.py --notes "$VERSION"
+            echo
+            echo "## Contrast"
+            echo
+            python -c "import sys; sys.path.insert(0, '../.brand-kit/scripts'); import kitlib; rows = kitlib.contrast_rows(kitlib.load_tokens()); low = min(rows, key=lambda r: r['ratio'] / r['min']); print(f\"{sum(r['pass'] for r in rows)} of {len(rows)} token pairs meet their floor in both themes; lowest margin: {low['theme']} {low['fg']} on {low['bg']} at {low['ratio']:.2f}:1.\")"
+            echo
+            echo "Opened by the brand kit release workflow (issue #23)."
+          } > ../body.md
+          gh pr create --repo "Pick-Your-AI/$REPO" --head "$branch" --title "Update brand kit to v$VERSION" --body-file ../body.md \
+            || gh pr edit "$branch" --repo "Pick-Your-AI/$REPO" --body-file ../body.md
