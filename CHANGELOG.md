@@ -2,6 +2,12 @@
 
 All notable changes to the brand kit. Versions follow semantic versioning: patch for fixes that change no token value, minor for new tokens or changed values, major for renamed or removed tokens or a changed logo. Pin by tag (`v1.0.0`) or by major (`v1`).
 
+## [Unreleased]
+
+### Changed
+
+- Workflows run `actions/setup-python` v7.1.0 (Node.js 24) instead of v5.6.0. GitHub runs v5.6.0, a Node.js 20 action, on Node.js 24 with a deprecation warning, which showed up in every adopting repository's `brand-check` run.
+
 ## [1.0.0] - 2026-12-09
 
 First release ([Program #1](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/issues/1)).
