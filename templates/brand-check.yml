@@ -1,0 +1,22 @@
+# Example brand-check configuration. Save it as .brand-check.yml at your repository root.
+# Reference: https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/decisions/0005-enforcement.md
+
+# Checks to run (default: all six). Repositories that ship no interface, pages or images
+# use only the AGENTS.md check:
+# checks: [agents]
+
+# Paths that are not yours to restyle, in addition to the defaults (dependencies, build output,
+# fixtures, snapshots, vendored contracts). Say why for each one.
+ignore: []
+#  - docs/design/reference.html  # approved design reference, kept verbatim
+
+# Time-limited exceptions. Each needs reason, issue, approved_by and an expiry at most 180 days
+# away; expired entries stop applying. Third-party font requests cannot be allowlisted.
+allow: []
+#  - check: colour
+#    paths: ["src/styles/legacy.css"]
+#    values: ["#21113b"] # or ["*"] for every value of this check in these paths
+#    reason: Legacy banner colour, moving to --color-preview-bg
+#    issue: https://github.com/Pick-Your-AI/<repo>/issues/<number>
+#    approved_by: "@login"
+#    expires: 2027-06-01

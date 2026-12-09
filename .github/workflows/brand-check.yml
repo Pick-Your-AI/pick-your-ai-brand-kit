@@ -1,0 +1,73 @@
+# Reusable brand-check workflow (issue #20, decision 0005). Call it from another repository:
+#
+#   jobs:
+#     brand-check:
+#       uses: Pick-Your-AI/pick-your-ai-brand-kit/.github/workflows/brand-check.yml@v1
+#       with:
+#         mode: warn
+#         kit-ref: v1
+#
+# The status check it reports is "brand-check / brand-check" when the calling job is named brand-check.
+name: brand-check
+
+on:
+  workflow_call:
+    inputs:
+      mode:
+        description: "warn (annotations and summary, never fails) or enforce (fails on findings)"
+        type: string
+        default: warn
+      kit-ref:
+        description: "Brand kit tag to check against. Keep it equal to the @ref you call this workflow with."
+        type: string
+        default: v1
+      config:
+        description: "Configuration file, relative to the checked path"
+        type: string
+        default: .brand-check.yml
+      path:
+        description: "Directory to check, relative to the repository root"
+        type: string
+        default: "."
+
+permissions:
+  contents: read
+
+jobs:
+  brand-check:
+    name: brand-check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out the brand kit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Pick-Your-AI/pick-your-ai-brand-kit
+          ref: ${{ inputs.kit-ref }}
+          path: .brand-kit
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r .brand-kit/scripts/requirements.txt
+      - name: Run brand-check
+        env:
+          MODE: ${{ inputs.mode }}
+          CHECK_PATH: ${{ inputs.path }}
+          CONFIG: ${{ inputs.config }}
+        run: |
+          config_args=()
+          if [ -f "$CHECK_PATH/$CONFIG" ]; then config_args=(--config "$CHECK_PATH/$CONFIG"); fi
+          python .brand-kit/scripts/brand_check.py \
+            --repo "$CHECK_PATH" --kit .brand-kit --mode "$MODE" "${config_args[@]}" \
+            --format github --summary "$GITHUB_STEP_SUMMARY" --json brand-check-report.json
+      - name: Upload the full report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: brand-check-report
+          path: brand-check-report.json
+          if-no-files-found: ignore
