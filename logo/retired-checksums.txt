@@ -1,0 +1,2 @@
+# SHA-256 of logo files from earlier releases (sha256sum format). brand-check flags any file that
+# matches one of these as an outdated copy. Empty in v1.0.0: no logo file has been retired yet.
