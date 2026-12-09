@@ -5,6 +5,7 @@ Generated outputs:
   tokens/tokens.flat.json  Resolved values for non-CSS consumers (apps, scripts, canvas)
   colours.md               The palette, semantic token and contrast tables between
                            "BEGIN GENERATED" / "END GENERATED" markers
+  fonts/fonts.css          Only its first-line version header is kept in step
 
 Usage:
   python scripts/build_tokens.py          write the outputs
@@ -194,6 +195,18 @@ def build_colours_md(tokens: dict, current: str) -> str:
     return replace_block(text, "contrast", contrast_table(tokens))
 
 
+FONTS_CSS = ROOT / "fonts" / "fonts.css"
+HEADER_VERSION_RE = re.compile(r"^(/\*! pick-your-ai-brand-kit v)\d+\.\d+\.\d+")
+
+
+def stamp_version(text: str, version: str) -> str:
+    """Keep the version in a hand-written file's first-line header in step with tokens.json."""
+    first, _, rest = text.partition("\n")
+    if not HEADER_VERSION_RE.match(first):
+        raise SystemExit("fonts/fonts.css must start with '/*! pick-your-ai-brand-kit vX.Y.Z'")
+    return HEADER_VERSION_RE.sub(lambda m: m.group(1) + version, first) + "\n" + rest
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="verify instead of writing")
@@ -218,6 +231,7 @@ def main() -> int:
         CSS_PATH: build_css(tokens),
         FLAT_PATH: build_flat(tokens),
         COLOURS_MD: build_colours_md(tokens, COLOURS_MD.read_text(encoding="utf-8")),
+        FONTS_CSS: stamp_version(FONTS_CSS.read_text(encoding="utf-8"), kitlib.kit_version(tokens)),
     }
     stale = []
     for path, content in outputs.items():

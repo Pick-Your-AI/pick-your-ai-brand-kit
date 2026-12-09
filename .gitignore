@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+.brand-kit/
+brand-check-report.json
