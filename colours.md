@@ -131,6 +131,7 @@ The complete list of colours, and the list `brand-check` accepts as literals (al
 | `mint.700` | `#13775e` | Accent on light |
 | `mint.950` | `#072b25` | Ink on mint |
 | `teal.50` | `#f0fdfa` | |
+| `teal.100` | `#ccfbf1` | Used by the organization's repository showcase cards |
 | `teal.300` | `#5eead4` | |
 | `teal.500` | `#14b8a6` | |
 | `teal.600` | `#0d9488` | |
