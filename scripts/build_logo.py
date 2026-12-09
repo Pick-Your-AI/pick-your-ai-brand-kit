@@ -5,9 +5,10 @@ original. The wordmark "Pick Your AI" is shaped with HarfBuzz (kerning on) from
 fonts/space-grotesk-var.woff2 at weight 700 with -0.03 em tracking, and written as
 outlines so no logo file depends on an installed font (decision 0002).
 
-Writes logo/*.svg, logo/png/*.png (rsvg-convert) and logo/checksums.txt.
+Writes logo/*.svg, logo/png/*.png (rsvg-convert), logo/favicon.ico (ImageMagick) and
+logo/checksums.txt.
 
-Requires: pip install fonttools brotli uharfbuzz, and rsvg-convert (librsvg).
+Requires: pip install -r scripts/requirements-logo.txt, rsvg-convert (librsvg) and ImageMagick.
 Usage:
   python scripts/build_logo.py                 regenerate everything
   python scripts/build_logo.py --checksums     only rewrite logo/checksums.txt
@@ -240,6 +241,10 @@ def main() -> int:
         render_png(LOGO / "mark.svg", PNG / f"mark-{size}.png", size)
     for variant in ("mono-navy", "mono-white"):
         render_png(LOGO / f"mark-{variant}.svg", PNG / f"mark-{variant}-512.png", 512)
+    convert = shutil.which("magick") or shutil.which("convert")
+    if not convert:
+        raise SystemExit("ImageMagick (magick or convert) is needed for favicon.ico")
+    subprocess.run([convert, *(str(PNG / f"mark-{s}.png") for s in (16, 32, 48)), str(LOGO / "favicon.ico")], check=True)
     for variant in ("on-dark", "on-light"):
         for height in (64, 256):
             render_png(LOGO / f"lockup-horizontal-{variant}.svg", PNG / f"lockup-horizontal-{variant}-{height}.png", height)

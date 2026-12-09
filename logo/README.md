@@ -8,6 +8,7 @@ Decided in [0002 Logo, wordmark and name](../decisions/0002-logo-and-name.md). T
 | --- | --- |
 | [`mark.svg`](mark.svg) | The mark, full colour. Works on light and dark backgrounds. |
 | [`favicon.svg`](favicon.svg) | The same mark, byte-for-byte the original `favicon.svg` already used by `.github` and the website. Use it as the browser favicon. |
+| `favicon.ico` | 16, 32 and 48 px in one file, for browsers and tools that ask for `/favicon.ico` |
 | [`lockup-horizontal-on-dark.svg`](lockup-horizontal-on-dark.svg), [`lockup-horizontal-on-light.svg`](lockup-horizontal-on-light.svg) | Default lockup for headers, banners and documents |
 | [`lockup-stacked-on-dark.svg`](lockup-stacked-on-dark.svg), [`lockup-stacked-on-light.svg`](lockup-stacked-on-light.svg) | Square spaces: posters, slides, avatars with room for text |
 | `mark-mono-navy.svg`, `lockup-horizontal-mono-navy.svg`, `lockup-stacked-mono-navy.svg` | Single colour (navy `#080e16`) for one-colour print, stamps, engraving; the "P" and dot are cut out |
@@ -63,8 +64,8 @@ The kit's [MIT licence](../LICENSE) covers its code, documentation and design to
 ## Regenerating
 
 ```sh
-pip install fonttools brotli uharfbuzz   # and librsvg (rsvg-convert) for the PNGs
-python scripts/build_logo.py              # rewrites the SVGs, PNGs and checksums.txt
+pip install -r scripts/requirements-logo.txt   # plus librsvg (rsvg-convert) and ImageMagick
+python scripts/build_logo.py                   # rewrites the SVGs, PNGs, favicon.ico and checksums.txt
 ```
 
 Regenerating changes PNG bytes whenever the rasteriser version changes. Do it only when the logo actually changes, and list the old checksums in `retired-checksums.txt` in the same release.

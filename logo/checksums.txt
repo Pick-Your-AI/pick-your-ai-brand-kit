@@ -1,4 +1,5 @@
 # SHA-256 of every logo file (sha256sum format). brand-check uses these to spot stale copies.
+122be95801b731043dfaaa64589abe5c202de4d56ebbd876c75eb70e8b8f2bc0  favicon.ico
 1882096c9e4af13a8baf0f989d1b03abb5ed946efd306433b65bf865f2edf27b  favicon.svg
 00a9b1d4bae8db4ab6c6e3c518a51837a36c9114ca09f358b2ac04d92b9cfc10  lockup-horizontal-mono-navy.svg
 0c4af87792cc12b1552438b932c32c80733b877c4e978257bb34bd05272d0923  lockup-horizontal-mono-white.svg
