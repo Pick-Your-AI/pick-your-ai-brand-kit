@@ -1,0 +1,11 @@
+{
+  "$comment": "Repositories that vendor kit files. On each release, .github/workflows/release.yml opens a pull request in each one with the new files (issue #23). Keep in step with the brand-check rollout (issue #21).",
+  "repositories": [
+    "pick-your-ai-website",
+    "pick-your-ai-leaderboard",
+    "pick-your-ai-voice-builder",
+    "pick-your-ai-marketing",
+    ".github",
+    "internal-discussion"
+  ]
+}

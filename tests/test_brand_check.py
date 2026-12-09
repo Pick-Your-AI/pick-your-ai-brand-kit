@@ -1,0 +1,203 @@
+"""brand-check against fixture repositories (issue #20)."""
+
+from __future__ import annotations
+
+import datetime as dt
+import io
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import brand_check  # noqa: E402
+import kitlib  # noqa: E402
+import vendor  # noqa: E402
+
+FIXTURES = ROOT / "tests" / "fixtures"
+TODAY = dt.date(2026, 12, 9)
+
+
+def copy_fixture(name: str) -> Path:
+    target = Path(tempfile.mkdtemp(prefix=f"brand-check-{name}-")) / name
+    shutil.copytree(FIXTURES / name, target)
+    return target
+
+
+class DirtyRepositoryTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.repo = copy_fixture("repo-dirty")
+        cls.report = brand_check.run(cls.repo, ROOT, "enforce", None, today=TODAY)
+        cls.active = [f for f in cls.report.findings if not f.allowed_by]
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        shutil.rmtree(cls.repo.parent, ignore_errors=True)
+
+    def values(self, check: str, path: str | None = None) -> set[str]:
+        return {f.value for f in self.active if f.check == check and (path is None or f.path == path)}
+
+    def test_off_palette_colours_are_found(self) -> None:
+        self.assertEqual(self.values("colour", "src/styles.css"), {"#ff00ff", "rgb(1, 2, 3)", "red"})
+        self.assertEqual(self.values("colour", "src/page.html"), {"hsl(0, 100%, 50%)", "#ff0000", "#00ff00"})
+        self.assertEqual(self.values("colour", "src/app.tsx"), {"#ff8800"})
+        self.assertEqual(self.values("colour", "android/colors.xml"), {"#FF00FF00"})
+
+    def test_palette_colours_selectors_comments_and_urls_pass(self) -> None:
+        everything = {f.value.lower() for f in self.report.findings}
+        for value in ("#0f766e", "#fab", "#c0ffee", "url(#grad)", "#ff0f766e", "rgba(105, 229, 189, 0.5)"):
+            self.assertNotIn(value, everything)
+
+    def test_colour_findings_name_the_nearest_token(self) -> None:
+        finding = next(f for f in self.active if f.value == "#ff0000")
+        self.assertIn("nearest palette colour", finding.message)
+        self.assertEqual(finding.line, 11)
+
+    def test_disallowed_font_family(self) -> None:
+        self.assertEqual(self.values("font"), {"Inter"})
+
+    def test_third_party_font_requests(self) -> None:
+        paths = {f.path for f in self.active if f.check == "font-host"}
+        self.assertEqual(paths, {"src/styles.css", "src/page.html"})
+
+    def test_logo_like_file_that_is_not_a_kit_file(self) -> None:
+        self.assertEqual(self.values("logo"), {"logo.svg"})
+
+    def test_vendored_tokens_a_major_version_behind_is_an_error(self) -> None:
+        finding = next(f for f in self.active if f.check == "tokens-pin")
+        self.assertEqual(finding.path, "src/brand/tokens.css")
+        self.assertEqual(finding.level, "error")
+
+    def test_agents_section_missing(self) -> None:
+        self.assertEqual(self.values("agents"), {"Brand and styling"})
+
+    def test_allowlist_entry_applies_only_to_its_value(self) -> None:
+        allowed = [f for f in self.report.findings if f.allowed_by]
+        self.assertEqual([f.value for f in allowed], ["#123456"])
+        self.assertIn("#abcdef", self.values("colour", "src/legacy.css"))
+
+    def test_expired_and_font_host_entries_are_config_problems(self) -> None:
+        messages = " | ".join(p.message for p in self.report.config_problems)
+        self.assertIn("expired on 2026-01-01", messages)
+        self.assertIn("cannot be allowlisted", messages)
+        self.assertEqual(len(self.report.config_problems), 2)
+
+    def test_enforce_mode_fails_and_warn_mode_does_not(self) -> None:
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(brand_check.main(["--repo", str(self.repo), "--kit", str(ROOT), "--mode", "enforce"]), 1)
+            self.assertEqual(brand_check.main(["--repo", str(self.repo), "--kit", str(ROOT), "--mode", "warn"]), 0)
+
+    def test_github_annotations_summary_and_json(self) -> None:
+        out = Path(tempfile.mkdtemp())
+        buffer = io.StringIO()
+        with redirect_stdout(buffer):
+            brand_check.main(
+                ["--repo", str(self.repo), "--kit", str(ROOT), "--format", "github",
+                 "--summary", str(out / "summary.md"), "--json", str(out / "report.json")]
+            )
+        self.assertIn("::warning file=src/styles.css,line=", buffer.getvalue())
+        self.assertIn("| `colour` |", (out / "summary.md").read_text(encoding="utf-8"))
+        report = json.loads((out / "report.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["mode"], "warn")
+        self.assertTrue(any(f["check"] == "logo" for f in report["findings"]))
+        shutil.rmtree(out)
+
+
+class CleanRepositoryTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.repo = copy_fixture("repo-clean")
+        vendor.Vendor(self.repo, ROOT, dry_run=False).init("src/brand", "public/fonts")
+
+    def tearDown(self) -> None:
+        shutil.rmtree(self.repo.parent, ignore_errors=True)
+
+    def test_clean_repository_has_no_findings(self) -> None:
+        report = brand_check.run(self.repo, ROOT, "enforce", None, today=TODAY)
+        self.assertEqual([(f.check, f.path, f.value) for f in report.findings], [])
+        self.assertEqual(report.config_problems, [])
+
+    def test_older_minor_release_is_only_a_warning(self) -> None:
+        tokens = self.repo / "src" / "brand" / "tokens.css"
+        major = kitlib.kit_version(kitlib.load_tokens()).split(".")[0]
+        text = tokens.read_text(encoding="utf-8")
+        tokens.write_text(text.replace(f"pick-your-ai-brand-kit v{kitlib.kit_version(kitlib.load_tokens())}", f"pick-your-ai-brand-kit v{major}.0.0", 1), encoding="utf-8")
+        kit = brand_check.Kit(ROOT)
+        kit.version_tuple = (int(major), 9, 0)
+        kit.version = f"{major}.9.0"
+        scanner = brand_check.Scanner(kit, brand_check.Config(None, TODAY), self.repo)
+        scanner.scan_file("src/brand/tokens.css", tokens)
+        scanner.finish()
+        pins = [f for f in scanner.findings if f.check == "tokens-pin"]
+        self.assertEqual(len(pins), 1)
+        self.assertEqual(pins[0].level, "warning")
+
+    def test_vendor_update_refreshes_an_old_copy(self) -> None:
+        tokens = self.repo / "src" / "brand" / "tokens.css"
+        tokens.write_text("/*! pick-your-ai-brand-kit v0.1.0 | tokens/tokens.css | MIT */\n", encoding="utf-8")
+        workflow = self.repo / ".github" / "workflows" / "brand-check.yml"
+        workflow.parent.mkdir(parents=True)
+        workflow.write_text(
+            "jobs:\n  brand-check:\n    uses: Pick-Your-AI/pick-your-ai-brand-kit/.github/workflows/brand-check.yml@v0\n"
+            "    with:\n      kit-ref: v0\n",
+            encoding="utf-8",
+        )
+        updater = vendor.Vendor(self.repo, ROOT, dry_run=False)
+        updater.update()
+        self.assertEqual(tokens.read_bytes(), (ROOT / "tokens" / "tokens.css").read_bytes())
+        major = kitlib.kit_version(kitlib.load_tokens()).split(".")[0]
+        self.assertIn(f"brand-check.yml@v{major}", workflow.read_text(encoding="utf-8"))
+        self.assertIn(f"kit-ref: v{major}", workflow.read_text(encoding="utf-8"))
+
+
+class ParsingTest(unittest.TestCase):
+    def test_parse_colour(self) -> None:
+        cases = {
+            "#fff": "#ffffff",
+            "#69E5BD55": "#69e5bd",
+            "rgb(105 229 189 / 50%)": "#69e5bd",
+            "rgba(105, 229, 189, 0.5)": "#69e5bd",
+            "hsl(0, 100%, 50%)": "#ff0000",
+            "hsl(120deg 100% 25%)": "#008000",
+        }
+        for literal, expected in cases.items():
+            self.assertEqual(brand_check.parse_colour(literal), expected, literal)
+        self.assertIsNone(brand_check.parse_colour("rgb(var(--x), 1)"))
+        self.assertEqual(brand_check.parse_colour("#FF0F766E", argb=True), "#0f766e")
+
+    def test_globs(self) -> None:
+        rx = brand_check.glob_to_regex
+        self.assertTrue(rx("**/fixtures/**").match("tests/fixtures/a.css"))
+        self.assertTrue(rx("**/fixtures/**").match("fixtures/a.css"))
+        self.assertFalse(rx("dist/**").match("src/dist.css"))
+        self.assertTrue(rx("src/*.css").match("src/a.css"))
+        self.assertFalse(rx("src/*.css").match("src/deep/a.css"))
+
+    def test_allow_entry_more_than_180_days_away_is_rejected(self) -> None:
+        folder = Path(tempfile.mkdtemp())
+        config = folder / ".brand-check.yml"
+        config.write_text(
+            "allow:\n  - check: colour\n    paths: ['a.css']\n    values: ['#123456']\n    reason: r\n"
+            "    issue: https://example.org/1\n    approved_by: '@x'\n    expires: 2027-12-31\n",
+            encoding="utf-8",
+        )
+        parsed = brand_check.Config(config, TODAY)
+        self.assertEqual(parsed.allow, [])
+        self.assertIn("more than 180 days", parsed.problems[0].message)
+        shutil.rmtree(folder)
+
+    def test_font_shorthand(self) -> None:
+        kit = brand_check.Kit(ROOT)
+        scanner = brand_check.Scanner(kit, brand_check.Config(None, TODAY), ROOT)
+        css = ".a { font: italic 600 12px/1.5 'Comic Sans MS', sans-serif; } .b { font: 600 10px var(--font-mono); }"
+        scanner.scan_css("x.css", css, 0, css)
+        self.assertEqual([f.value for f in scanner.findings if f.check == "font"], ["Comic Sans MS"])
+
+
+if __name__ == "__main__":
+    unittest.main()

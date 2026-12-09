@@ -1,0 +1,31 @@
+# The kit checks itself on every pull request (issue #19).
+name: kit-check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  kit-check:
+    name: kit-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r scripts/requirements.txt
+      - name: Tokens valid, generated files current, contrast floor met
+        run: python scripts/build_tokens.py --check
+      - name: Logo checksums, SVG safety, links, fonts, version, AGENTS.md section
+        run: python scripts/check_kit.py
+      - name: Unit and fixture tests
+        run: python -m unittest discover -s tests -v
+      - name: The kit passes its own brand-check
+        run: python scripts/brand_check.py --repo . --mode enforce --format github --summary "$GITHUB_STEP_SUMMARY"

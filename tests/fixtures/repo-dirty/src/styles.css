@@ -1,0 +1,15 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter&display=swap");
+
+/* #c0ffee in a comment is not a colour */
+#fab {
+  color: #ff00ff;
+  background: rgb(1, 2, 3);
+  border-color: red;
+  font-family: Inter, sans-serif;
+}
+.ok {
+  color: #0f766e;
+  background-color: rgba(105, 229, 189, 0.5);
+  fill: url(#grad);
+  font: 600 10px var(--font-mono);
+}

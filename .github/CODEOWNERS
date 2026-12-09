@@ -1,0 +1,12 @@
+# Brand changes need a review from the brand kit owners (Program issue #1, decision 0005).
+# Team access to this repository is an organization owner action (issue #18); an owner listed
+# here only takes effect once they have write access.
+*                    @zabyxc01 @3x3xX3N0N @Pick-Your-AI/lead-maintainers-marketing
+/decisions/          @zabyxc01 @3x3xX3N0N
+/tokens/             @zabyxc01 @3x3xX3N0N @Pick-Your-AI/lead-maintainers-marketing
+/logo/               @zabyxc01 @3x3xX3N0N @Pick-Your-AI/lead-maintainers-marketing
+# The reusable workflow and release automation run in every adopting repository.
+/.github/workflows/  @zabyxc01 @3x3xX3N0N @CompleteDotTech
+/scripts/            @zabyxc01 @3x3xX3N0N @CompleteDotTech
+/adopters.json       @zabyxc01 @3x3xX3N0N @CompleteDotTech
+/.github/CODEOWNERS  @CompleteDotTech

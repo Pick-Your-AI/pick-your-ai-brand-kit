@@ -1,0 +1,24 @@
+ignore:
+  - docs/reference/**  # verbatim design reference
+allow:
+  - check: colour
+    paths: ["src/legacy.css"]
+    values: ["#123456"]
+    reason: Legacy colour being moved to a token
+    issue: https://github.com/Pick-Your-AI/example/issues/1
+    approved_by: "@example"
+    expires: 2027-03-01
+  - check: colour
+    paths: ["src/legacy.css"]
+    values: ["#abcdef"]
+    reason: Expired exception
+    issue: https://github.com/Pick-Your-AI/example/issues/2
+    approved_by: "@example"
+    expires: 2026-01-01
+  - check: font-host
+    paths: ["src/page.html"]
+    values: ["*"]
+    reason: Not allowed
+    issue: https://github.com/Pick-Your-AI/example/issues/3
+    approved_by: "@example"
+    expires: 2027-01-01
