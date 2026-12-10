@@ -4,6 +4,10 @@ All notable changes to the brand kit. Versions follow semantic versioning: patch
 
 ## [Unreleased]
 
+### Added
+
+- `brand-check` reads Apple Asset Catalog colours (`*.colorset/Contents.json`) in the `colour` check ([#32](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/32), by @AIalliAI). Display P3 colours are converted to sRGB before they are compared with the palette. Extended-sRGB values outside 0-1 are clamped and reported, and plain integer components are read as 8-bit (`"1"` is 1/255, as Xcode writes them). Apple's legacy `generic-rgb` space is not read, because converting it needs Apple's gamma 1.8 profile.
+
 ### Changed
 
 - Workflows run `actions/setup-python` v7.1.0 (Node.js 24) instead of v5.6.0. GitHub runs v5.6.0, a Node.js 20 action, on Node.js 24 with a deprecation warning, which showed up in every adopting repository's `brand-check` run.
