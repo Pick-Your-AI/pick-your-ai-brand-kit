@@ -1,6 +1,6 @@
 {
   "kit": "pick-your-ai-brand-kit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "generated_from": "tokens/tokens.json",
   "palette": {
     "base.white": "#ffffff",
