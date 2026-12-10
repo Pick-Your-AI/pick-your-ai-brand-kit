@@ -2,7 +2,7 @@
 
 All notable changes to the brand kit. Versions follow semantic versioning: patch for fixes that change no token value, minor for new tokens or changed values, major for renamed or removed tokens or a changed logo. Pin by tag (`v1.0.0`) or by major (`v1`).
 
-## [Unreleased]
+## [1.0.1] - 2026-12-10
 
 ### Added
 
