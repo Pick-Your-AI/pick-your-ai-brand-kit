@@ -252,5 +252,48 @@ class ParsingTest(unittest.TestCase):
             shutil.rmtree(repo, ignore_errors=True)
 
 
+    def test_colorset_display_p3_is_converted_to_srgb(self) -> None:
+        parse = brand_check.parse_colorset_components
+        # Display P3 equivalents of brand teal and the dark accent mint.
+        teal = {"red": "0.2093", "green": "0.4557", "blue": "0.4304"}
+        mint = {"red": "0.5423", "green": "0.8871", "blue": "0.7500"}
+        self.assertEqual(parse(teal, "display-p3"), "#0f766e")
+        self.assertEqual(parse(mint, "display-p3"), "#69e5bd")
+        # Read as sRGB, the same numbers are a different colour.
+        self.assertNotEqual(parse(teal, "srgb"), "#0f766e")
+
+    def test_colorset_plain_integers_are_8_bit(self) -> None:
+        parse = brand_check.parse_colorset_components
+        self.assertEqual(parse({"red": "1", "green": "0", "blue": "0"}), "#010000")
+        self.assertEqual(parse({"red": "15", "green": "118", "blue": "110"}), "#0f766e")
+        self.assertEqual(parse({"red": 15, "green": 118, "blue": 110}), "#0f766e")
+        self.assertEqual(parse({"red": "1.000", "green": "0.000", "blue": "0.000"}), "#ff0000")
+        self.assertIsNone(parse({"red": "256", "green": "0", "blue": "0"}))
+
+    def test_colorset_extended_srgb_is_clamped_not_skipped(self) -> None:
+        parse = brand_check.parse_colorset_components
+        self.assertEqual(parse({"red": "1.200", "green": "-0.100", "blue": "0.000"}, "extended-srgb"), "#ff0000")
+        self.assertIsNone(parse({"red": "1.200", "green": "0.000", "blue": "0.000"}, "srgb"))
+
+    def test_colorset_scan_converts_p3_and_skips_generic_rgb(self) -> None:
+        repo = Path(tempfile.mkdtemp(prefix="brand-check-colorset-p3-"))
+        try:
+            (repo / "AGENTS.md").write_text(
+                "## Brand and styling\n\nhttps://github.com/Pick-Your-AI/pick-your-ai-brand-kit\n",
+                encoding="utf-8",
+            )
+            def colorset(name: str, space: str, comps: dict) -> None:
+                folder = repo / "App" / "Assets.xcassets" / f"{name}.colorset"
+                folder.mkdir(parents=True)
+                body = {"colors": [{"idiom": "universal", "color": {"color-space": space, "components": comps}}]}
+                (folder / "Contents.json").write_text(json.dumps(body), encoding="utf-8")
+            colorset("Teal", "display-p3", {"red": "0.2093", "green": "0.4557", "blue": "0.4304", "alpha": "1.000"})
+            colorset("Legacy", "generic-rgb", {"red": "1.000", "green": "0.000", "blue": "0.000", "alpha": "1.000"})
+            report = brand_check.run(repo, ROOT, "enforce", None, today=TODAY)
+            self.assertEqual(report.findings, [])
+        finally:
+            shutil.rmtree(repo, ignore_errors=True)
+
+
 if __name__ == "__main__":
     unittest.main()

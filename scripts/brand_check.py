@@ -69,7 +69,8 @@ SCRIPT_EXT = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"}
 XML_EXT = {".xml"}
 LOGO_EXT = {".svg", ".png", ".ico", ".webp", ".jpg", ".jpeg", ".gif"}
 COLORSET_SUFFIX = ".colorset/contents.json"
-COLORSET_SPACES = frozenset({"srgb", "extended-srgb", "display-p3", "generic-rgb"})
+# generic-rgb (Apple's legacy gamma 1.8 space) is not scanned: converting it needs that profile.
+COLORSET_SPACES = frozenset({"srgb", "extended-srgb", "display-p3"})
 
 BRAND_FAMILIES = {"space grotesk", "dm sans", "ibm plex mono"}
 ALLOWED_FAMILIES = BRAND_FAMILIES | {f + " fallback" for f in BRAND_FAMILIES} | {
@@ -424,36 +425,72 @@ def colours_in_value(value: str, prop: str | None, argb: bool = False):
                 yield match.start(), match.group(1), NAMED_COLOURS[word]
 
 
-def parse_colorset_components(components: dict) -> str | None:
-    """Return #rrggbb for an Apple Asset Catalog sRGB/P3 components dict, or None."""
-    raw: list[str] = []
-    for channel in ("red", "green", "blue"):
-        val = components.get(channel)
-        if isinstance(val, (int, float)) and not isinstance(val, bool):
-            raw.append(str(val))
-        elif isinstance(val, str):
-            raw.append(val.strip())
-        else:
-            return None
+# Linear Display P3 (D65) to linear sRGB. P3 and sRGB share the sRGB transfer curve.
+P3_TO_SRGB = (
+    (1.2249401, -0.2249404, 0.0),
+    (-0.0420569, 1.0420571, 0.0),
+    (-0.0196376, -0.0786361, 1.0982735),
+)
+
+
+def _decode(c: float) -> float:
+    sign = -1.0 if c < 0 else 1.0
+    c = abs(c)
+    return sign * (c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)
+
+
+def _encode(c: float) -> float:
+    c = max(0.0, min(1.0, c))
+    return c * 12.92 if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055
+
+
+def _component(value: object) -> float | None:
+    """One Asset Catalog component as a 0-1 float (extended sRGB may go outside 0-1).
+
+    Xcode writes floats with a decimal point ("0.467"), 8-bit values as hex ("0x77")
+    or as plain integers ("119"). A plain integer is therefore always 8-bit: "1" is 1/255.
+    """
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, float):
+        return value
+    if isinstance(value, int):
+        return value / 255 if 0 <= value <= 255 else None
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
     try:
-        if any(v.lower().startswith("0x") for v in raw):
-            nums = [int(v, 16) for v in raw]
-            if any(n < 0 or n > 255 for n in nums):
-                return None
-            return kitlib.rgb_to_hex(tuple(nums))
-        if any("." in v for v in raw):
-            floats = [float(v) for v in raw]
-            if any(f < 0.0 or f > 1.0 for f in floats):
-                return None
-            return kitlib.rgb_to_hex(tuple(f * 255.0 for f in floats))
-        ints = [int(v, 10) for v in raw]
-        if any(n < 0 or n > 255 for n in ints):
-            return None
-        if max(ints) <= 1:
-            return kitlib.rgb_to_hex(tuple(n * 255.0 for n in ints))
-        return kitlib.rgb_to_hex(tuple(ints))
+        if text.lower().startswith("0x"):
+            n = int(text, 16)
+            return n / 255 if 0 <= n <= 255 else None
+        if "." in text or "e" in text.lower():
+            return float(text)
+        n = int(text, 10)
+        return n / 255 if 0 <= n <= 255 else None
     except ValueError:
         return None
+
+
+def parse_colorset_components(components: dict, space: str = "srgb") -> str | None:
+    """Return the sRGB #rrggbb for an Apple Asset Catalog colour, or None if unreadable.
+
+    display-p3 is converted to sRGB; extended-srgb values outside 0-1 are clamped, so an
+    out-of-gamut colour is still reported (it can never be a palette colour).
+    """
+    channels = [_component(components.get(name)) for name in ("red", "green", "blue")]
+    if any(c is None for c in channels):
+        return None
+    rgb = [float(c) for c in channels]  # type: ignore[arg-type]
+    if space == "srgb" and any(c < 0.0 or c > 1.0 for c in rgb):
+        return None
+    if space == "display-p3":
+        if any(c < 0.0 or c > 1.0 for c in rgb):
+            return None
+        linear = [_decode(c) for c in rgb]
+        rgb = [_encode(sum(m * v for m, v in zip(row, linear))) for row in P3_TO_SRGB]
+    else:
+        rgb = [max(0.0, min(1.0, c)) for c in rgb]
+    return kitlib.rgb_to_hex(tuple(c * 255.0 for c in rgb))
 
 
 # ------------------------------------------------------------------ scanning
@@ -573,7 +610,7 @@ class Scanner:
             comps = color_obj.get("components")
             if not isinstance(comps, dict):
                 continue
-            rgb = parse_colorset_components(comps)
+            rgb = parse_colorset_components(comps, space)
             if not rgb:
                 continue
             needle = str(comps.get("red", ""))
