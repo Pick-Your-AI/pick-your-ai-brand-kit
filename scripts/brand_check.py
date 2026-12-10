@@ -1,7 +1,7 @@
 """brand-check: check a repository against the Pick Your AI brand kit.
 
 Checks (decision 0005):
-  colour      colour literals outside the kit palette (alpha ignored)
+  colour      colour literals outside the kit palette (alpha ignored), including CSS/HTML/SVG/JS/TS, Android XML, and Apple .colorset/Contents.json
   font        font families outside the brand families, their fallbacks and system fonts
   font-host   requests to third-party font services
   logo        logo-like files that are not current kit files (by SHA-256)
@@ -68,6 +68,8 @@ SVG_EXT = {".svg"}
 SCRIPT_EXT = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"}
 XML_EXT = {".xml"}
 LOGO_EXT = {".svg", ".png", ".ico", ".webp", ".jpg", ".jpeg", ".gif"}
+COLORSET_SUFFIX = ".colorset/contents.json"
+COLORSET_SPACES = frozenset({"srgb", "extended-srgb", "display-p3", "generic-rgb"})
 
 BRAND_FAMILIES = {"space grotesk", "dm sans", "ibm plex mono"}
 ALLOWED_FAMILIES = BRAND_FAMILIES | {f + " fallback" for f in BRAND_FAMILIES} | {
@@ -422,6 +424,38 @@ def colours_in_value(value: str, prop: str | None, argb: bool = False):
                 yield match.start(), match.group(1), NAMED_COLOURS[word]
 
 
+def parse_colorset_components(components: dict) -> str | None:
+    """Return #rrggbb for an Apple Asset Catalog sRGB/P3 components dict, or None."""
+    raw: list[str] = []
+    for channel in ("red", "green", "blue"):
+        val = components.get(channel)
+        if isinstance(val, (int, float)) and not isinstance(val, bool):
+            raw.append(str(val))
+        elif isinstance(val, str):
+            raw.append(val.strip())
+        else:
+            return None
+    try:
+        if any(v.lower().startswith("0x") for v in raw):
+            nums = [int(v, 16) for v in raw]
+            if any(n < 0 or n > 255 for n in nums):
+                return None
+            return kitlib.rgb_to_hex(tuple(nums))
+        if any("." in v for v in raw):
+            floats = [float(v) for v in raw]
+            if any(f < 0.0 or f > 1.0 for f in floats):
+                return None
+            return kitlib.rgb_to_hex(tuple(f * 255.0 for f in floats))
+        ints = [int(v, 10) for v in raw]
+        if any(n < 0 or n > 255 for n in ints):
+            return None
+        if max(ints) <= 1:
+            return kitlib.rgb_to_hex(tuple(n * 255.0 for n in ints))
+        return kitlib.rgb_to_hex(tuple(ints))
+    except ValueError:
+        return None
+
+
 # ------------------------------------------------------------------ scanning
 
 
@@ -519,6 +553,35 @@ class Scanner:
         for pos, literal, rgb in colours_in_value(text, None, argb=True):
             self.colour(rel, text, 0, pos, literal, rgb)
 
+    def scan_colorset(self, rel: str, text: str) -> None:
+        try:
+            data = json.loads(text)
+        except ValueError:
+            return
+        if not isinstance(data, dict) or not isinstance(data.get("colors"), list):
+            return
+        search_from = 0
+        for entry in data["colors"]:
+            if not isinstance(entry, dict):
+                continue
+            color_obj = entry.get("color")
+            if not isinstance(color_obj, dict):
+                continue
+            space = str(color_obj.get("color-space", "")).strip().lower()
+            if space not in COLORSET_SPACES:
+                continue
+            comps = color_obj.get("components")
+            if not isinstance(comps, dict):
+                continue
+            rgb = parse_colorset_components(comps)
+            if not rgb:
+                continue
+            needle = str(comps.get("red", ""))
+            pos = text.find(needle, search_from) if needle else -1
+            if pos >= 0:
+                search_from = pos + len(needle)
+            self.colour(rel, text, 0, max(pos, 0), rgb, rgb)
+
     def scan_font_hosts(self, rel: str, text: str) -> None:
         for match in FONT_HOST_RE.finditer(text):
             line = text.count("\n", 0, match.start()) + 1
@@ -550,10 +613,11 @@ class Scanner:
 
     def scan_file(self, rel: str, path: Path) -> bool:
         suffix = path.suffix.lower()
+        is_colorset = rel.lower().endswith(COLORSET_SUFFIX)
         if suffix in LOGO_EXT:
             self.scan_logo(rel, path)
         text_kinds = CSS_EXT | MARKUP_EXT | SVG_EXT | SCRIPT_EXT | XML_EXT
-        if suffix not in text_kinds:
+        if suffix not in text_kinds and not is_colorset:
             return suffix in LOGO_EXT
         try:
             if path.stat().st_size > MAX_FILE_BYTES:
@@ -563,6 +627,9 @@ class Scanner:
             return False
         if self.is_kit_file(text):
             self.scan_header(rel, text)
+            return True
+        if is_colorset:
+            self.scan_colorset(rel, text)
             return True
         if suffix in CSS_EXT:
             self.has_stylesheets = True

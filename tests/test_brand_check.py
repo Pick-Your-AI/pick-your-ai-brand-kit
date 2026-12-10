@@ -198,6 +198,59 @@ class ParsingTest(unittest.TestCase):
         scanner.scan_css("x.css", css, 0, css)
         self.assertEqual([f.value for f in scanner.findings if f.check == "font"], ["Comic Sans MS"])
 
+    def test_apple_colorset_parsing_and_filtering(self) -> None:
+        repo = Path(tempfile.mkdtemp(prefix="brand-check-colorset-"))
+        try:
+            (repo / "AGENTS.md").write_text(
+                "## Brand and styling\n\nhttps://github.com/Pick-Your-AI/pick-your-ai-brand-kit\n",
+                encoding="utf-8",
+            )
+            accent = repo / "App" / "Assets.xcassets" / "AccentColor.colorset"
+            accent.mkdir(parents=True)
+            (accent / "Contents.json").write_text(
+                json.dumps(
+                    {
+                        "colors": [
+                            {
+                                "idiom": "universal",
+                                "color": {
+                                    "color-space": "srgb",
+                                    "components": {"red": "0.075", "green": "0.467", "blue": "0.369", "alpha": "1.000"},
+                                },
+                            },
+                            {
+                                "idiom": "universal",
+                                "color": {
+                                    "color-space": "srgb",
+                                    "components": {"red": "0x0F", "green": "0x76", "blue": "0x6E", "alpha": "1.000"},
+                                },
+                            },
+                            {
+                                "idiom": "universal",
+                                "color": {
+                                    "color-space": "srgb",
+                                    "components": {"red": "0.176", "green": "0.831", "blue": "0.749", "alpha": "1.000"},
+                                },
+                            },
+                        ]
+                    },
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
+            (repo / "App" / "other.json").write_text(
+                json.dumps({"colors": [{"color": {"color-space": "srgb", "components": {"red": "1", "green": "0", "blue": "0"}}}]}),
+                encoding="utf-8",
+            )
+            report = brand_check.run(repo, ROOT, "enforce", None, today=TODAY)
+            self.assertEqual(len(report.findings), 1)
+            self.assertEqual(report.findings[0].check, "colour")
+            self.assertEqual(report.findings[0].value, "#2dd4bf")
+            self.assertIn("AccentColor.colorset/Contents.json", report.findings[0].path)
+            self.assertIn("nearest palette colour", report.findings[0].message)
+        finally:
+            shutil.rmtree(repo, ignore_errors=True)
+
 
 if __name__ == "__main__":
     unittest.main()
