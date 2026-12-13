@@ -36,18 +36,35 @@ class GatesTest(unittest.TestCase):
 
 
 class ModeTest(unittest.TestCase):
-    def test_mode_line_is_found_after_the_caller(self):
-        text = (
-            "jobs:\n  other:\n    with:\n      mode: warn\n"
-            "  brand:\n    uses: Pick-Your-AI/pick-your-ai-brand-kit/.github/workflows/brand-check.yml@v1\n"
-            "    with:\n      mode: warn # switch to enforce when the warning period ends\n      kit-ref: v1\n"
-        )
-        start = er.CALLER_RE.search(text).start()
-        self.assertEqual(er.MODE_RE.findall(text[start:])[0][1], "warn")
-        rewritten, count = er.MODE_RE.subn(r"\1enforce", text[start:], count=1)
-        self.assertEqual(count, 1)
-        self.assertIn("      mode: enforce", rewritten)
-        self.assertIn("      mode: warn\n", text[:start])  # an unrelated job's mode is untouched
+    WORKFLOW = (
+        "jobs:\n"
+        "  lint:\n    runs-on: ubuntu-latest\n    with:\n      mode: warn\n"
+        "  brand:\n    uses: Pick-Your-AI/pick-your-ai-brand-kit/.github/workflows/brand-check.yml@v1\n"
+        "    with:\n      mode: warn # switch to enforce when the warning period ends\n      kit-ref: v1\n"
+        "  later:\n    with:\n      mode: warn\n"
+    )
+
+    def test_only_the_calling_job_is_read_and_rewritten(self):
+        job, start, end = er.caller_job(self.WORKFLOW)
+        self.assertEqual(job, "brand")
+        new = er.switch_to_enforce(self.WORKFLOW)
+        self.assertIn("      mode: enforce # warning period ended (decision 0005)\n", new)
+        self.assertEqual(new.count("mode: warn"), 2)  # lint and later untouched
+
+    def test_quoted_mode(self):
+        text = self.WORKFLOW.replace("mode: warn # switch", 'mode: "warn" # switch')
+        self.assertIn('mode: "enforce"', er.switch_to_enforce(text))
+
+    def test_missing_mode_is_not_guessed(self):
+        text = self.WORKFLOW.replace("      mode: warn # switch to enforce when the warning period ends\n", "")
+        self.assertIsNone(er.switch_to_enforce(text))
+        # a later job's mode must not be taken for the caller's
+        _, start, end = er.caller_job(text)
+        self.assertIsNone(er.MODE_RE.search(text, start, end))
+
+    def test_check_context_follows_the_calling_job(self):
+        self.assertEqual(er.context(repo(job="brand")), "brand / brand-check")
+        self.assertEqual(er.context(repo(job="brand-check")), "brand-check / brand-check")
 
 
 if __name__ == "__main__":

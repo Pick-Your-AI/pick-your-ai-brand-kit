@@ -40,10 +40,15 @@ WARNING_DAYS = 30
 ADOPTION_EPIC = (".github", 53)
 NOT_ADOPTION_ISSUES = {(".github", 55)}  # the scope audit, not a repository's adoption issue
 CALLER_RE = re.compile(r"pick-your-ai-brand-kit/\.github/workflows/brand-check\.yml@")
-MODE_RE = re.compile(r"^(\s*mode:\s*)(warn|enforce)\b", re.M)
-CHECK_CONTEXT = "brand-check / brand-check"
+MODE_RE = re.compile(r"^(\s*mode:\s*)([\"']?)(warn|enforce)\2", re.M)
+JOB_RE = re.compile(r"^(  )([A-Za-z0-9_-]+):\s*$", re.M)  # a job key under `jobs:`
+REUSABLE_JOB = "brand-check"  # the job inside the kit's reusable workflow; checks report "<caller job> / brand-check"
 GITHUB_ACTIONS_APP_ID = 15368
 ENFORCE_BRANCH = "brand/enforce-mode"
+
+
+class ApiError(RuntimeError):
+    pass
 
 
 def gh(*args: str, data: dict | None = None) -> tuple[int, str]:
@@ -61,8 +66,32 @@ def api(path: str, method: str = "GET", data: dict | None = None):
 
 
 def paged(path: str) -> list:
+    """All pages of a list endpoint. Fails closed: an API error stops the run instead of reading as empty."""
     code, out = gh("api", "--paginate", "--slurp", path)
-    return [item for page in json.loads(out) for item in page] if code == 0 else []
+    if code != 0:
+        raise ApiError(f"GET {path} failed")
+    return [item for page in json.loads(out) for item in page]
+
+
+def required_api(path: str):
+    result = api(path)
+    if result is None:
+        raise ApiError(f"GET {path} failed")
+    return result
+
+
+def caller_job(text: str) -> tuple[str, int, int] | None:
+    """(job id, start, end) of the job that calls the kit's reusable workflow."""
+    match = CALLER_RE.search(text)
+    if not match:
+        return None
+    jobs = list(JOB_RE.finditer(text))
+    before = [j for j in jobs if j.start() < match.start()]
+    if not before:
+        return None
+    job = before[-1]
+    after = [j for j in jobs if j.start() > match.start()]
+    return job.group(2), job.start(), after[0].start() if after else len(text)
 
 
 @dataclass
@@ -77,6 +106,7 @@ class Repo:
     adoption_closed: bool = True
     errors: int | None = None
     warnings: int = 0
+    job: str | None = None
     ruleset: dict | None = None
     required: bool = False
     notes: list[str] = field(default_factory=list)
@@ -107,10 +137,11 @@ def file_text(repo: str, path: str, ref: str) -> str | None:
 def find_caller(r: Repo) -> None:
     for item in api(f"repos/{ORG}/{r.name}/contents/.github/workflows?ref={r.default_branch}") or []:
         text = file_text(r.name, item["path"], r.default_branch) or ""
-        if CALLER_RE.search(text):
-            r.caller = item["path"]
-            modes = MODE_RE.findall(text[CALLER_RE.search(text).start():])
-            r.mode = modes[0][1] if modes else "warn"
+        found = caller_job(text)
+        if found:
+            r.caller, r.job = item["path"], found[0]
+            mode = MODE_RE.search(text, found[1], found[2])
+            r.mode = mode.group(3) if mode else "warn"  # the reusable workflow defaults to warn
             return
 
 
@@ -141,8 +172,7 @@ def adoption_issues() -> dict[str, list[tuple[int, str]]]:
 
 def enforce_result(r: Repo, today: dt.date) -> None:
     with tempfile.TemporaryDirectory(prefix="enforce-rollout-") as tmp:
-        url = f"https://github.com/{ORG}/{r.name}.git"
-        proc = subprocess.run(["gh", "repo", "clone", url, tmp, "--", "--depth", "1", "--quiet"],
+        proc = subprocess.run(["gh", "repo", "clone", f"{ORG}/{r.name}", tmp, "--", "--depth", "1", "--quiet"],
                               capture_output=True, text=True)
         if proc.returncode != 0:
             r.notes.append("clone failed")
@@ -156,46 +186,76 @@ def enforce_result(r: Repo, today: dt.date) -> None:
 def review_ruleset(r: Repo) -> None:
     if r.private:
         return
-    for summary in api(f"repos/{ORG}/{r.name}/rulesets") or []:
-        rs = api(f"repos/{ORG}/{r.name}/rulesets/{summary['id']}")
-        if not rs or rs.get("source_type") != "Repository" or rs.get("enforcement") != "active":
+    for summary in required_api(f"repos/{ORG}/{r.name}/rulesets"):
+        rs = required_api(f"repos/{ORG}/{r.name}/rulesets/{summary['id']}")
+        if rs.get("source_type") != "Repository" or rs.get("enforcement") != "active" or rs.get("target") != "branch":
             continue
-        includes = rs.get("conditions", {}).get("ref_name", {}).get("include", [])
+        includes = ((rs.get("conditions") or {}).get("ref_name") or {}).get("include") or []
         if not any(i in ("~DEFAULT_BRANCH", f"refs/heads/{r.default_branch}") for i in includes):
             continue
         for rule in rs.get("rules", []):
             if rule["type"] == "required_status_checks":
-                if any(c["context"] == CHECK_CONTEXT for c in rule["parameters"]["required_status_checks"]):
+                if any(c["context"] == context(r) for c in rule["parameters"]["required_status_checks"]):
                     r.required = True
         if any(rule["type"] == "pull_request" for rule in rs.get("rules", [])):
             r.ruleset = rs
 
 
-def open_enforce_pr(r: Repo) -> str:
-    text = file_text(r.name, r.caller, r.default_branch)
-    new, count = MODE_RE.subn(r"\1enforce", text[text.index(CALLER_RE.search(text).group(0)):], count=1)
+def context(r: Repo) -> str:
+    return f"{r.job} / {REUSABLE_JOB}"
+
+
+def switch_to_enforce(text: str) -> str | None:
+    """The workflow text with the calling job's `mode:` set to enforce, or None if it has no mode line."""
+    found = caller_job(text)
+    if not found:
+        return None
+    _, start, end = found
+    block, count = MODE_RE.subn(lambda m: f"{m.group(1)}{m.group(2)}enforce{m.group(2)}", text[start:end], count=1)
     if count != 1:
-        return "could not find mode: warn"
-    new = text[:text.index(CALLER_RE.search(text).group(0))] + new
-    new = new.replace("# switch to enforce when the warning period ends", "# warning period ended (decision 0005)")
-    head = api(f"repos/{ORG}/{r.name}/git/ref/heads/{r.default_branch}")["object"]["sha"]
+        return None
+    block = block.replace("# switch to enforce when the warning period ends", "# warning period ended (decision 0005)")
+    return text[:start] + block + text[end:]
+
+
+def open_enforce_pr(r: Repo) -> str:
+    new = switch_to_enforce(file_text(r.name, r.caller, r.default_branch) or "")
+    if new is None:
+        return f"no `mode:` line in the {r.job} job of {r.caller}; edit it by hand"
+    existing = api(f"repos/{ORG}/{r.name}/pulls?head={ORG}:{ENFORCE_BRANCH}&state=open") or []
+    if existing:
+        return f"already open: {existing[0]['html_url']}"
+    head = required_api(f"repos/{ORG}/{r.name}/git/ref/heads/{r.default_branch}")["object"]["sha"]
     if api(f"repos/{ORG}/{r.name}/git/refs", "POST", {"ref": f"refs/heads/{ENFORCE_BRANCH}", "sha": head}) is None:
-        return f"branch {ENFORCE_BRANCH} already exists; skipped"
+        return f"branch {ENFORCE_BRANCH} exists without an open PR; delete it, then re-run"
     meta = api(f"repos/{ORG}/{r.name}/contents/{r.caller}?ref={ENFORCE_BRANCH}")
-    api(f"repos/{ORG}/{r.name}/contents/{r.caller}", "PUT", {
+    written = meta and api(f"repos/{ORG}/{r.name}/contents/{r.caller}", "PUT", {
         "branch": ENFORCE_BRANCH, "sha": meta["sha"], "content": base64.b64encode(new.encode()).decode(),
         "message": "brand-check: switch to enforce mode\n\nThe warning period in brand kit decision 0005 has ended for this repository."})
+    if not written:
+        api(f"repos/{ORG}/{r.name}/git/refs/heads/{ENFORCE_BRANCH}", "DELETE")
+        return f"could not update {r.caller}; removed {ENFORCE_BRANCH}"
     body = (f"Switches `brand-check` to **enforce** mode ([brand kit #22](https://github.com/{ORG}/pick-your-ai-brand-kit/issues/22)). "
             f"Gates from decision 0005: warn mode since {r.warn_since} (30+ days), adoption issue "
             f"{r.adoption or 'not applicable'} closed, and brand-check reports 0 errors in enforce mode "
             f"({r.warnings} warnings). Opened by `scripts/enforce_rollout.py`.")
     pr = api(f"repos/{ORG}/{r.name}/pulls", "POST", {"title": "brand-check: switch to enforce mode",
                                                      "head": ENFORCE_BRANCH, "base": r.default_branch, "body": body})
-    return pr["html_url"] if pr else "PR creation failed"
+    if not pr:
+        api(f"repos/{ORG}/{r.name}/git/refs/heads/{ENFORCE_BRANCH}", "DELETE")
+        return f"PR creation failed; removed {ENFORCE_BRANCH}"
+    return pr["html_url"]
+
+
+def recent_check_names(r: Repo) -> set[str]:
+    runs = required_api(f"repos/{ORG}/{r.name}/commits/{r.default_branch}/check-runs?per_page=100")
+    return {run["name"] for run in runs.get("check_runs", [])}
 
 
 def add_required_check(r: Repo) -> str:
-    check = {"context": CHECK_CONTEXT, "integration_id": GITHUB_ACTIONS_APP_ID}
+    if context(r) not in recent_check_names(r):
+        return f"no {context(r)!r} check on {r.default_branch} yet; skipped so no PR waits on a check that never reports"
+    check = {"context": context(r), "integration_id": GITHUB_ACTIONS_APP_ID}
     if r.ruleset is None:
         rs = {"name": "Brand check required", "target": "branch", "enforcement": "active",
               "conditions": {"ref_name": {"include": ["~DEFAULT_BRANCH"], "exclude": []}},
@@ -226,6 +286,14 @@ def main() -> int:
     parser.add_argument("--json", help="also write the table as JSON to this file")
     args = parser.parse_args()
 
+    try:
+        return report(args)
+    except ApiError as error:
+        print(f"stopped: {error}. Nothing after this point was checked or changed.", file=sys.stderr)
+        return 2
+
+
+def report(args) -> int:
     adoption = adoption_issues()
     names = args.repo or sorted(x["name"] for x in paged(f"orgs/{ORG}/repos?per_page=100&type=all")
                                 if not x["archived"] and x["name"] != KIT_REPO)
