@@ -1,0 +1,140 @@
+"""Check adopters.json, the list of repositories the release workflow updates (issue #23).
+
+  python scripts/check_adopters.py            # validate the file (kit-check runs this)
+  python scripts/check_adopters.py --matrix   # JSON release matrix: names, then "id:N" for private adopters
+  python scripts/check_adopters.py --live     # compare with repositories that actually vendor kit files
+
+Public adopters are listed by name. Private adopters are listed by immutable repository ID only,
+so this public repository never names them. --live needs an authenticated `gh` CLI that can read
+the organization's repositories. It reports a private repository by ID only and exits 1 when a
+repository vendors kit files without being on the list.
+"""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ORG = "Pick-Your-AI"
+KIT = "pick-your-ai-brand-kit"
+NAME = re.compile(r"[A-Za-z0-9_.-]{1,100}")
+HEADER = re.compile(r"/\*! pick-your-ai-brand-kit v\d+\.\d+\.\d+ \|")
+CANDIDATE = re.compile(r"(?:^|/)[^/]*\.(?:css|scss|less)$")
+
+
+def load(path: Path = ROOT / "adopters.json") -> dict:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    errors = validate(data)
+    if errors:
+        raise SystemExit("adopters.json: " + "; ".join(errors))
+    return data
+
+
+def validate(data: dict) -> list[str]:
+    errors = []
+    names = data.get("repositories")
+    ids = data.get("private_repository_ids", [])
+    if not isinstance(names, list) or not all(isinstance(n, str) and NAME.fullmatch(n) for n in names):
+        errors.append("repositories must be a list of repository names")
+    elif len({n.lower() for n in names}) != len(names):
+        errors.append("repositories lists a name twice")
+    elif KIT in names:
+        errors.append("the kit is the source, not an adopter")
+    if not isinstance(ids, list) or not all(type(i) is int and i > 0 for i in ids):
+        errors.append("private_repository_ids must be a list of positive integers")
+    elif len(set(ids)) != len(ids):
+        errors.append("private_repository_ids lists an ID twice")
+    extra = set(data) - {"$comment", "repositories", "private_repository_ids"}
+    if extra:
+        errors.append("unexpected keys: " + ", ".join(sorted(extra)))
+    return errors
+
+
+def matrix(data: dict) -> list[str]:
+    return list(data["repositories"]) + [f"id:{i}" for i in data.get("private_repository_ids", [])]
+
+
+def compare(data: dict, vendors: dict[int, dict]) -> dict[str, list[str]]:
+    """vendors: repository ID -> {"name", "private", "vendors": bool}. Private names never appear."""
+    listed_names = {n.lower() for n in data["repositories"]}
+    listed_ids = set(data.get("private_repository_ids", []))
+    label = lambda rid, r: f"private repository ID {rid}" if r["private"] else r["name"]
+    missing, stale, misplaced = [], [], []
+    for rid, r in sorted(vendors.items()):
+        if r["name"] == KIT:
+            continue
+        listed = rid in listed_ids or r["name"].lower() in listed_names
+        if r["vendors"] and not listed:
+            missing.append(label(rid, r))
+        if listed and not r["vendors"]:
+            stale.append(label(rid, r))
+        if not r["private"] and rid in listed_ids:
+            misplaced.append(f"{r['name']} is public: list it by name")
+    known = {rid for rid in vendors}
+    for rid in sorted(listed_ids - known):
+        stale.append(f"private repository ID {rid} (not visible)")
+    for name in sorted(listed_names - {r["name"].lower() for r in vendors.values()}):
+        stale.append(f"{name} (not visible)")
+    return {"missing": missing, "listed_without_kit_files": stale, "misplaced": misplaced}
+
+
+def gh(*args: str):
+    out = subprocess.run(["gh", "api", *args], check=True, capture_output=True, text=True).stdout
+    return json.loads(out)
+
+
+def observe() -> dict[int, dict]:
+    result = {}
+    for page in gh("--paginate", "--slurp", f"orgs/{ORG}/repos?per_page=100&type=all"):
+        for repo in page:
+            if repo["archived"]:
+                continue
+            found = False
+            try:
+                tree = gh(f"repos/{ORG}/{repo['name']}/git/trees/HEAD?recursive=1")
+            except subprocess.CalledProcessError:
+                tree = {"tree": []}  # empty repository
+            for item in tree.get("tree", []):
+                if item["type"] != "blob" or not CANDIDATE.search(item["path"]):
+                    continue
+                if not re.search(r"(?i)(token|font|brand)", item["path"]) or "node_modules/" in item["path"]:
+                    continue
+                if item["path"].startswith(("tests/fixtures/", ".brand-kit/")):
+                    continue
+                blob = gh(f"repos/{ORG}/{repo['name']}/git/blobs/{item['sha']}")
+                head = base64.b64decode(blob["content"])[:200].decode("utf-8", "replace")
+                if HEADER.match(head):
+                    found = True
+                    break
+            result[repo["id"]] = {"name": repo["name"], "private": repo["private"], "vendors": found}
+    return result
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--matrix", action="store_true")
+    group.add_argument("--live", action="store_true")
+    args = parser.parse_args(argv)
+    data = load()
+    if args.matrix:
+        print(json.dumps(matrix(data)))
+        return 0
+    if not args.live:
+        print(f"adopters.json: {len(data['repositories'])} public, {len(data.get('private_repository_ids', []))} private by ID")
+        return 0
+    report = compare(data, observe())
+    for key, rows in report.items():
+        for row in rows:
+            print(f"{key}: {row}")
+    return 1 if report["missing"] or report["misplaced"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

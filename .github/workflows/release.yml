@@ -5,7 +5,10 @@
 #
 # The pin-bump job needs a GitHub App installed on the adopting repositories with
 # contents and pull-requests write access: set the repository variable BRAND_KIT_APP_ID and
-# the secret BRAND_KIT_APP_PRIVATE_KEY (organization owner action). Without them it is skipped.
+# the secret BRAND_KIT_APP_PRIVATE_KEY (organization owner action). Without them the
+# pin-bump-credential job fails the run, so a release never looks complete while
+# adopters were not updated. Private adopters are listed by repository ID; their
+# names are resolved with the App token and masked in this public repository's logs.
 name: release
 
 on:
@@ -45,7 +48,7 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "major=${version%%.*}" >> "$GITHUB_OUTPUT"
-          echo "repos=$(python -c 'import json; print(json.dumps(json.load(open("adopters.json"))["repositories"]))')" >> "$GITHUB_OUTPUT"
+          echo "repos=$(python scripts/check_adopters.py --matrix)" >> "$GITHUB_OUTPUT"
       - name: Verify the tag, the kit and the tests
         run: |
           python scripts/check_kit.py --release "$GITHUB_REF_NAME"
@@ -73,6 +76,21 @@ jobs:
           git tag -f "v$MAJOR" "$GITHUB_SHA"
           git push -f origin "refs/tags/v$MAJOR"
 
+  pin-bump-credential:
+    needs: release
+    if: ${{ vars.BRAND_KIT_APP_ID == '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report adopters left on the previous version
+        env:
+          REPOS: ${{ needs.release.outputs.repos }}
+          VERSION: ${{ needs.release.outputs.version }}
+        run: |
+          count=$(python3 -c 'import json, os; print(len(json.loads(os.environ["REPOS"])))')
+          echo "::error::pin-bump did not run: BRAND_KIT_APP_ID / BRAND_KIT_APP_PRIVATE_KEY are not configured. $count adopting repositories were not offered v$VERSION."
+          echo "pin-bump did not run for v$VERSION: the release App credential is missing (organization owner action, issue #23). $count adopters need the update." >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
   pin-bump:
     needs: release
     if: ${{ vars.BRAND_KIT_APP_ID != '' }}
@@ -88,14 +106,30 @@ jobs:
           app-id: ${{ vars.BRAND_KIT_APP_ID }}
           private-key: ${{ secrets.BRAND_KIT_APP_PRIVATE_KEY }}
           owner: Pick-Your-AI
-          repositories: ${{ matrix.repo }}
+          # A private adopter (id:N) is resolved below; the App is installed only on adopters.
+          repositories: ${{ !startsWith(matrix.repo, 'id:') && matrix.repo || '' }}
+      - name: Resolve the target repository
+        id: target
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          TARGET: ${{ matrix.repo }}
+        run: |
+          if [[ "$TARGET" == id:* ]]; then
+            full=$(gh api "repositories/${TARGET#id:}" --jq 'select(.owner.login == "Pick-Your-AI" and .private) | .full_name')
+            test -n "$full" || { echo "::error::Adopter $TARGET is not a private Pick-Your-AI repository the App can read"; exit 1; }
+            name="${full#Pick-Your-AI/}"
+            echo "::add-mask::$name"
+          else
+            name="$TARGET"
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: .brand-kit
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: Pick-Your-AI/${{ matrix.repo }}
+          repository: Pick-Your-AI/${{ steps.target.outputs.name }}
           token: ${{ steps.app.outputs.token }}
           path: target
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -106,7 +140,7 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app.outputs.token }}
           VERSION: ${{ needs.release.outputs.version }}
-          REPO: ${{ matrix.repo }}
+          REPO: ${{ steps.target.outputs.name }}
         run: |
           python .brand-kit/scripts/vendor.py --repo target --kit .brand-kit
           cd target

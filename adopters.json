@@ -1,5 +1,5 @@
 {
-  "$comment": "Repositories that vendor kit files. On each release, .github/workflows/release.yml opens a pull request in each one with the new files (issue #23). Keep in step with the brand-check rollout (issue #21).",
+  "$comment": "Repositories that vendor kit files. On each release, .github/workflows/release.yml opens a pull request in each one with the new files (issue #23). Keep in step with the brand-check rollout (issue #21). Public repositories are listed by name. Private repositories are listed by immutable repository ID only, so their names stay out of this public repository; the release workflow resolves and masks them. The organization's repository lifecycle register reports vendors missing from this list.",
   "repositories": [
     "pick-your-ai-website",
     "pick-your-ai-leaderboard",
@@ -7,6 +7,12 @@
     "pick-your-ai-marketing",
     ".github",
     "internal-discussion",
-    "universal-asset-discovery"
+    "universal-asset-discovery",
+    "Knowledge-Base"
+  ],
+  "private_repository_ids": [
+    1482831443,
+    1490279952,
+    1496797741
   ]
 }

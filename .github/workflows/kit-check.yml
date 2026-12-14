@@ -25,6 +25,8 @@ jobs:
         run: python scripts/build_tokens.py --check
       - name: Logo checksums, SVG safety, links, fonts, version, AGENTS.md section
         run: python scripts/check_kit.py
+      - name: Release adopter list is well formed
+        run: python scripts/check_adopters.py
       - name: Unit and fixture tests
         run: python -m unittest discover -s tests -v
       - name: The kit passes its own brand-check
