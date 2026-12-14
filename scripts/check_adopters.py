@@ -25,7 +25,12 @@ ORG = "Pick-Your-AI"
 KIT = "pick-your-ai-brand-kit"
 NAME = re.compile(r"[A-Za-z0-9_.-]{1,100}")
 HEADER = re.compile(r"/\*! pick-your-ai-brand-kit v\d+\.\d+\.\d+ \|")
-CANDIDATE = re.compile(r"(?:^|/)[^/]*\.(?:css|scss|less)$")
+# Same file types vendor.py updates; the header, not the file name, identifies a copy.
+CANDIDATE = re.compile(r"\.(?:css|scss|less|html)$")
+
+
+class ScanError(RuntimeError):
+    """A repository could not be read; the audit is incomplete."""
 
 
 def load(path: Path = ROOT / "adopters.json") -> dict:
@@ -85,34 +90,47 @@ def compare(data: dict, vendors: dict[int, dict]) -> dict[str, list[str]]:
 
 
 def gh(*args: str):
-    out = subprocess.run(["gh", "api", *args], check=True, capture_output=True, text=True).stdout
-    return json.loads(out)
+    result = subprocess.run(["gh", "api", *args], capture_output=True, text=True)
+    if result.returncode != 0:
+        raise ScanError(result.stderr.strip() or f"gh api exited with {result.returncode}")
+    return json.loads(result.stdout)
+
+
+def is_empty_repository(error: ScanError) -> bool:
+    # GitHub answers 409 "Git Repository is empty" for a repository with no commits.
+    return "Git Repository is empty" in str(error)
+
+
+def vendors_kit(name: str, tree: dict, read_blob=None) -> bool:
+    if tree.get("truncated"):
+        raise ScanError("tree listing truncated")
+    read_blob = read_blob or (lambda sha: base64.b64decode(gh(f"repos/{ORG}/{name}/git/blobs/{sha}")["content"]))
+    for item in tree.get("tree", []):
+        path = item["path"]
+        if item["type"] != "blob" or not CANDIDATE.search(path) or "node_modules/" in path:
+            continue
+        if path.startswith(("tests/fixtures/", ".brand-kit/")):
+            continue
+        if HEADER.match(read_blob(item["sha"])[:200].decode("utf-8", "replace")):
+            return True
+    return False
 
 
 def observe() -> dict[int, dict]:
+    """Every non-archived repository; any read failure other than an empty repository aborts."""
     result = {}
     for page in gh("--paginate", "--slurp", f"orgs/{ORG}/repos?per_page=100&type=all"):
         for repo in page:
             if repo["archived"]:
                 continue
-            found = False
             try:
                 tree = gh(f"repos/{ORG}/{repo['name']}/git/trees/HEAD?recursive=1")
-            except subprocess.CalledProcessError:
-                tree = {"tree": []}  # empty repository
-            for item in tree.get("tree", []):
-                if item["type"] != "blob" or not CANDIDATE.search(item["path"]):
-                    continue
-                if not re.search(r"(?i)(token|font|brand)", item["path"]) or "node_modules/" in item["path"]:
-                    continue
-                if item["path"].startswith(("tests/fixtures/", ".brand-kit/")):
-                    continue
-                blob = gh(f"repos/{ORG}/{repo['name']}/git/blobs/{item['sha']}")
-                head = base64.b64decode(blob["content"])[:200].decode("utf-8", "replace")
-                if HEADER.match(head):
-                    found = True
-                    break
-            result[repo["id"]] = {"name": repo["name"], "private": repo["private"], "vendors": found}
+            except ScanError as error:
+                if not is_empty_repository(error):
+                    label = f"private repository ID {repo['id']}" if repo["private"] else repo["name"]
+                    raise ScanError(f"could not read {label}; the audit is incomplete") from None
+                tree = {"tree": []}
+            result[repo["id"]] = {"name": repo["name"], "private": repo["private"], "vendors": vendors_kit(repo["name"], tree)}
     return result
 
 
@@ -129,7 +147,11 @@ def main(argv: list[str] | None = None) -> int:
     if not args.live:
         print(f"adopters.json: {len(data['repositories'])} public, {len(data.get('private_repository_ids', []))} private by ID")
         return 0
-    report = compare(data, observe())
+    try:
+        report = compare(data, observe())
+    except ScanError as error:
+        print(f"incomplete: {error}", file=sys.stderr)
+        return 2
     for key, rows in report.items():
         for row in rows:
             print(f"{key}: {row}")

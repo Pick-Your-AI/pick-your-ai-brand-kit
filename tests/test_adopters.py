@@ -44,5 +44,27 @@ class AdoptersTest(unittest.TestCase):
         self.assertEqual(report["misplaced"], ["site is public: list it by name"])
 
 
+class ScanTest(unittest.TestCase):
+    def test_header_found_whatever_the_file_name(self):
+        header = b"/*! pick-your-ai-brand-kit v1.0.1 | tokens/tokens.css | MIT */"
+        tree = {"tree": [{"type": "blob", "path": "assets/styles.css", "sha": "a"}]}
+        self.assertTrue(ca.vendors_kit("site", tree, read_blob=lambda sha: header))
+        self.assertFalse(ca.vendors_kit("site", tree, read_blob=lambda sha: b"body {}"))
+
+    def test_fixtures_and_dependencies_are_ignored(self):
+        header = b"/*! pick-your-ai-brand-kit v1.0.1 | x */"
+        tree = {"tree": [{"type": "blob", "path": "node_modules/x/a.css", "sha": "a"},
+                         {"type": "blob", "path": "tests/fixtures/b.css", "sha": "b"}]}
+        self.assertFalse(ca.vendors_kit("site", tree, read_blob=lambda sha: header))
+
+    def test_truncated_tree_is_an_incomplete_scan(self):
+        with self.assertRaises(ca.ScanError):
+            ca.vendors_kit("site", {"tree": [], "truncated": True})
+
+    def test_only_an_empty_repository_is_tolerated(self):
+        self.assertTrue(ca.is_empty_repository(ca.ScanError("gh: Git Repository is empty. (HTTP 409)")))
+        self.assertFalse(ca.is_empty_repository(ca.ScanError("gh: API rate limit exceeded (HTTP 403)")))
+
+
 if __name__ == "__main__":
     unittest.main()
