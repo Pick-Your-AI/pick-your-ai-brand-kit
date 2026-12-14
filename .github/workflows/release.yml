@@ -148,7 +148,8 @@ jobs:
             echo "Pick-Your-AI/$REPO is already on v$VERSION"
             exit 0
           fi
-          branch="brand-kit/v$VERSION"
+          # contrib/** is the branch namespace contributor-boundary rulesets allow.
+          branch="contrib/brand-kit/v$VERSION"
           git switch -c "$branch"
           git -c user.name="pick-your-ai-brand-kit[bot]" -c user.email="brand-kit@users.noreply.github.com" \
             commit -am "Update brand kit to v$VERSION"
