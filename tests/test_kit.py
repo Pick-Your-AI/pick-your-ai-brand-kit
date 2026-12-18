@@ -52,6 +52,68 @@ class KitSelfCheckTest(unittest.TestCase):
         version = check_kit.kitlib.kit_version(check_kit.kitlib.load_tokens())
         self.assertIn("### Added", check_kit.release_notes(version))
 
+    def test_svg_gitattributes_pins_lf_under_autocrlf(self) -> None:
+        import os
+        from pathlib import Path
+        import shutil
+        import subprocess
+        import tempfile
+
+        root = Path(__file__).resolve().parent.parent
+        env = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull}
+        svgs = subprocess.check_output(
+            ["git", "ls-files", "*.svg"], cwd=root, env=env, text=True
+        ).splitlines()
+        self.assertTrue(any(p.startswith("logo/") for p in svgs))
+        attrs = subprocess.check_output(
+            ["git", "check-attr", "eol", "--", *svgs], cwd=root, env=env, text=True
+        ).splitlines()
+        for line in attrs:
+            self.assertTrue(line.endswith(": eol: lf"), msg=f"Expected eol: lf, got: {line}")
+
+        sample_rel = "logo/favicon.svg"
+        original_bytes = (root / sample_rel).read_bytes()
+        self.assertNotIn(b"\r\n", original_bytes)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            repo_dir = Path(tmpdir) / "origin"
+            clone_dir = Path(tmpdir) / "clone"
+            repo_dir.mkdir()
+            (repo_dir / "logo").mkdir()
+            shutil.copy2(root / ".gitattributes", repo_dir / ".gitattributes")
+            shutil.copy2(root / sample_rel, repo_dir / sample_rel)
+
+            subprocess.run(["git", "init", "-q"], cwd=repo_dir, env=env, check=True)
+            subprocess.run(
+                ["git", "add", ".gitattributes", sample_rel], cwd=repo_dir, env=env, check=True
+            )
+            subprocess.run(
+                [
+                    "git",
+                    "-c",
+                    "user.name=Test",
+                    "-c",
+                    "user.email=test@example.com",
+                    "-c",
+                    "commit.gpgsign=false",
+                    "commit",
+                    "-q",
+                    "-m",
+                    "init",
+                ],
+                cwd=repo_dir,
+                env=env,
+                check=True,
+            )
+            subprocess.run(
+                ["git", "-c", "core.autocrlf=true", "clone", "-q", str(repo_dir), str(clone_dir)],
+                env=env,
+                check=True,
+            )
+            cloned_bytes = (clone_dir / sample_rel).read_bytes()
+            self.assertNotIn(b"\r\n", cloned_bytes)
+            self.assertEqual(cloned_bytes, original_bytes)
+
 
 if __name__ == "__main__":
     unittest.main()
