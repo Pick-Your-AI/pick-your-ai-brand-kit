@@ -1,0 +1,7 @@
+# Content overrides for the showcase banner and card (colours and fonts come from the skill's brand data).
+for: Pick-Your-AI/pick-your-ai-brand-kit
+type: library
+subtitle: "Design tokens, logos, self-hosted fonts and brand-check CI"
+chips:
+  key: ["WCAG 2.2 AA"]
+  attrs: ["Design Tokens", "Python"]

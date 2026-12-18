@@ -1,0 +1,139 @@
+{
+ "evidence": {
+  "config_sha256": "300b5450ece5975a6c6b35a7550fd3e8921fad5cd5d31a727fdd69af2f4db4e1",
+  "inputs": {
+   "description": "Pick Your AI brand kit: logo, colours, type, voice, and the shared design tokens and CI checks every repo uses.",
+   "icon_sha256": "260b3323c5e4480e9ff0adc051a5eaae9eeda37258bbf50a7ad6346fde3d94fc",
+   "language": "Python",
+   "license": "MIT",
+   "override_sha256": "779c45f1477643091b1a16be63bff82adfdb19288bdf1a810f64f4949c6eb1c6",
+   "owner": "Pick-Your-AI",
+   "repo": "pick-your-ai-brand-kit",
+   "topics": [],
+   "type": "workspace",
+   "visibility": "public"
+  },
+  "missing": [
+   "generation:docs/images/banner.png",
+   "generation:docs/images/card.svg",
+   "staged:README.md",
+   "staged:docs/images/banner.png",
+   "staged:docs/images/card.svg"
+  ],
+  "outputs": {
+   "README.md": {
+    "sha256": "cbe02b82cbd4a6cd22f46848485ad6a4ae6eaae2fd72ecac5c0800b93de24ebe"
+   },
+   "docs/images/banner.png": {
+    "sha256": "a1916fe1b32e890f44182b7cacd034832f1852d61145bcf0db3da3b38862784b"
+   },
+   "docs/images/card.svg": {
+    "sha256": "818ee6a1f29a126f2e832c1d903681f9acedf1d1315b9bf761c82d03172f127e"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "outputs": {
+  "README.md": {
+   "bytes": 7716,
+   "fingerprint": "d2f9cdd856c73f2f3c86298c91499c6dc5e2005e1fb3c7b8d6d504a2871ac265",
+   "repository_id": 1489264279,
+   "sha256": "cbe02b82cbd4a6cd22f46848485ad6a4ae6eaae2fd72ecac5c0800b93de24ebe",
+   "staged_description": {
+    "live_description_sha256": "a0cb88bc1fd1b0ab054d42ec72626f57fbb818f776a7d074be5408d5730087f9",
+    "sha256": "1353aba1ccfe634b7785019b4e5aad563084d53c3e6e191719d0cb0a555e9b50",
+    "text": "Build and validate Pick Your AI design tokens, logos, self-hosted fonts, brand guidelines, and CI checks."
+   },
+   "tagline_sha256": "78c287dbe334cf6a6502761c918a50453f0122df3dc836e8a75a0ee0c041424e"
+  },
+  "banner.png": {
+   "bytes": 109966,
+   "chips": [
+    {
+     "box": [
+      520,
+      240.1,
+      150.7,
+      38
+     ],
+     "kind": "key",
+     "source": "override",
+     "text": "WCAG 2.2 AA"
+    },
+    {
+     "box": [
+      682.7,
+      240.1,
+      164.4,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "Design Tokens"
+    },
+    {
+     "box": [
+      859.1,
+      240.1,
+      96.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "Python"
+    }
+   ],
+   "fingerprint": "b5a8f75e392de49dfcd4ebe4f7e7f33a95d137300271c88d36cf5125ac952d9f",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1489264279,
+   "scale": 2,
+   "sha256": "a1916fe1b32e890f44182b7cacd034832f1852d61145bcf0db3da3b38862784b",
+   "staged_description": {
+    "live_description_sha256": "a0cb88bc1fd1b0ab054d42ec72626f57fbb818f776a7d074be5408d5730087f9",
+    "sha256": "1353aba1ccfe634b7785019b4e5aad563084d53c3e6e191719d0cb0a555e9b50",
+    "text": "Build and validate Pick Your AI design tokens, logos, self-hosted fonts, brand guidelines, and CI checks."
+   }
+  },
+  "card.svg": {
+   "bytes": 29861,
+   "fingerprint": "b5a8f75e392de49dfcd4ebe4f7e7f33a95d137300271c88d36cf5125ac952d9f",
+   "repository_id": 1489264279,
+   "sha256": "818ee6a1f29a126f2e832c1d903681f9acedf1d1315b9bf761c82d03172f127e",
+   "staged_description": {
+    "live_description_sha256": "a0cb88bc1fd1b0ab054d42ec72626f57fbb818f776a7d074be5408d5730087f9",
+    "sha256": "1353aba1ccfe634b7785019b4e5aad563084d53c3e6e191719d0cb0a555e9b50",
+    "text": "Build and validate Pick Your AI design tokens, logos, self-hosted fonts, brand guidelines, and CI checks."
+   }
+  }
+ },
+ "provenance": {
+  "fingerprint": "d2f9cdd856c73f2f3c86298c91499c6dc5e2005e1fb3c7b8d6d504a2871ac265",
+  "first_run_at": "2026-12-18T01:52:47Z",
+  "last_changed_at": "2026-12-18T01:52:47Z",
+  "last_run_at": "2026-12-18T01:52:47Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "Pick-Your-AI/pick-your-ai-brand-kit",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
