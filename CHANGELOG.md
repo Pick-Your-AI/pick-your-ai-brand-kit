@@ -12,9 +12,6 @@ All notable changes to the brand kit. Versions follow semantic versioning: patch
 ### Fixed
 
 - `adopters.json` uses the current names of two renamed adopters, `pick-your-ai-knowledge-base` and `pick-your-ai-asset-discovery`, so release pin-bumps request App tokens for names that exist ([#45](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/45)).
-
-### Fixed
-
 - `.gitattributes`: pin `*.svg` to `text eol=lf` so Windows checkouts with `core.autocrlf=true` preserve LF line endings and raw-byte SHA-256 checksums in `logo/checksums.txt` ([#44](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/issues/44)). Existing Windows clones keep CRLF until refreshed with `git rm --cached -r . && git reset --hard`.
 
 ## [1.0.1] - 2026-12-10
