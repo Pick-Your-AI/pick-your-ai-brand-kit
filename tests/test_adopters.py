@@ -14,7 +14,7 @@ class AdoptersTest(unittest.TestCase):
     def test_committed_file_is_valid(self):
         data = ca.load()
         self.assertEqual(ca.validate(data), [])
-        self.assertIn("Knowledge-Base", data["repositories"])
+        self.assertIn("pick-your-ai-knowledge-base", data["repositories"])
 
     def test_matrix_lists_private_adopters_by_id(self):
         self.assertEqual(ca.matrix(DATA), ["site", "docs", "id:7"])

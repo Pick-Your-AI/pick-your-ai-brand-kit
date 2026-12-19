@@ -1,0 +1,2117 @@
+{
+  "schema_version": 1,
+  "organization": "Pick-Your-AI",
+  "retrieval_date": "2026-12-19",
+  "retrieved_at": "2026-12-19T17:05:13.766659+00:00",
+  "coverage": {
+    "status": "partial",
+    "teams_enumerated": 137,
+    "teams_archived": 84,
+    "teams_withheld": 53,
+    "teams_inaccessible": 0,
+    "scope_basis": "Restricted to teams approved for public hierarchy publication in Pick-Your-AI/.github governance/organization-mapping.json (approved_public.teams). Withheld teams are omitted from this repository and manifest."
+  },
+  "licensing_note": "Archived current GitHub team avatars preserved unchanged for reference and backup. They are not MIT-licensed brand-kit marks; any third-party platform motifs (such as stylized Android or iOS references) remain subject to their respective owners' rights.",
+  "teams": [
+    {
+      "slug": "early-contributors",
+      "name": "Early Contributors",
+      "parent_slug": null,
+      "ancestors": [],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/early-contributors/avatar.png",
+      "relative_path": "early-contributors/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 189211,
+      "sha256": "7cd0f6b6f7d49bd2a56289a8cb68f5db5d4e64160b3df43959a9342bfa8bd94c",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:22.931895+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:16:54 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-education-repository",
+      "name": "Lead Maintainers - Education Repository",
+      "parent_slug": null,
+      "ancestors": [],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/lead-maintainers-education-repository/avatar.png",
+      "relative_path": "lead-maintainers-education-repository/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 8221,
+      "sha256": "5e970f07a1d71263099032651644dac21d08a3644ededf3c646e6e31bebd1479",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:23.956099+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 16:17:01 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-meeting-transcriptions-pipeline",
+      "name": "Lead Maintainers - Meeting Transcriptions Pipeline",
+      "parent_slug": null,
+      "ancestors": [],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/lead-maintainers-meeting-transcriptions-pipeline/avatar.png",
+      "relative_path": "lead-maintainers-meeting-transcriptions-pipeline/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 16175,
+      "sha256": "9e57b550bdec775e34f48b413205391d1500b9ce1a4fc738d8ef5201e571a9a2",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:24.678394+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:46:56 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-volunteers",
+      "name": "Lead Maintainers - Volunteers",
+      "parent_slug": null,
+      "ancestors": [],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/lead-maintainers-volunteers/avatar.png",
+      "relative_path": "lead-maintainers-volunteers/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 14885,
+      "sha256": "d096fb7d8605c283de9671785c8d37fbd7ea93329e8228049cde105cfecdd600",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:25.065630+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:45:54 GMT"
+      }
+    },
+    {
+      "slug": "meeting-transcriptions-pipeline",
+      "name": "Meeting Transcriptions Pipeline",
+      "parent_slug": null,
+      "ancestors": [],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/meeting-transcriptions-pipeline/avatar.png",
+      "relative_path": "meeting-transcriptions-pipeline/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 15958,
+      "sha256": "3038973f6ca9a41749e72c8d260cd7a91cfc505e7fe7781d20064750dc184548",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:27.109533+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:47:15 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-meeting-transcriptions-pipeline",
+      "name": "Maintainers - Meeting Transcriptions Pipeline",
+      "parent_slug": "meeting-transcriptions-pipeline",
+      "ancestors": [
+        "meeting-transcriptions-pipeline"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/meeting-transcriptions-pipeline/maintainers-meeting-transcriptions-pipeline/avatar.png",
+      "relative_path": "meeting-transcriptions-pipeline/maintainers-meeting-transcriptions-pipeline/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 13077,
+      "sha256": "4b587dc348be2e3222db753ebb1bb2ce79a473771f0dfe376e33366ce14c9937",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:26.315413+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:29:07 GMT"
+      }
+    },
+    {
+      "slug": "organization-maintainers",
+      "name": "Organization Maintainers",
+      "parent_slug": null,
+      "ancestors": [],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/avatar.png",
+      "relative_path": "organization-maintainers/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 6809,
+      "sha256": "e769299c38a3c44ee18dadcbe5a917b10fd59f63194c6b413b48af61a6671ca4",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:26.681133+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 16:17:32 GMT"
+      }
+    },
+    {
+      "slug": "education",
+      "name": "Education",
+      "parent_slug": "organization-maintainers",
+      "ancestors": [
+        "organization-maintainers"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/education/avatar.png",
+      "relative_path": "organization-maintainers/education/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 10435,
+      "sha256": "77544754a27749727cd37f832ff5dc85d70ef4dd9852d13ad5d1994f39094f01",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:22.765058+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:04:00 GMT"
+      }
+    },
+    {
+      "slug": "certifications",
+      "name": "Certifications",
+      "parent_slug": "education",
+      "ancestors": [
+        "organization-maintainers",
+        "education"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/education/certifications/avatar.png",
+      "relative_path": "organization-maintainers/education/certifications/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 11434,
+      "sha256": "1764269a2b025cfebea1509122683d9ef045a1ede7eac4721f4cbb5e95ca0b1d",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:21.644801+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:10:20 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-certifications",
+      "name": "Lead Maintainers - Certifications",
+      "parent_slug": "education",
+      "ancestors": [
+        "organization-maintainers",
+        "education"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/education/lead-maintainers-certifications/avatar.png",
+      "relative_path": "organization-maintainers/education/lead-maintainers-certifications/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 11802,
+      "sha256": "903a16b2d5add4766356d15d6d264dafb3245cc8c96c4cee0922adcb79853a6c",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:23.841618+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:10:44 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-education",
+      "name": "Maintainers - Education",
+      "parent_slug": "education",
+      "ancestors": [
+        "organization-maintainers",
+        "education"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/education/maintainers-education/avatar.png",
+      "relative_path": "organization-maintainers/education/maintainers-education/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 11468,
+      "sha256": "ac7b84e38b4ef36e6a06586a2cc5447de353e04e33aba41c7de32dea274e9543",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:25.844844+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:10:01 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-education",
+      "name": "Lead Maintainers - Education",
+      "parent_slug": "organization-maintainers",
+      "ancestors": [
+        "organization-maintainers"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/lead-maintainers-education/avatar.png",
+      "relative_path": "organization-maintainers/lead-maintainers-education/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 211036,
+      "sha256": "82f5c825df51d4a739ea45ac5999753beb32d348c1e28fc5a2ec6aea125d25b8",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:24.673122+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:24:18 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-marketing",
+      "name": "Lead Maintainers - Marketing",
+      "parent_slug": "organization-maintainers",
+      "ancestors": [
+        "organization-maintainers"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/lead-maintainers-marketing/avatar.png",
+      "relative_path": "organization-maintainers/lead-maintainers-marketing/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 8594,
+      "sha256": "3fbed1829078dac4261c63b78b2911c94199c0f5e9566e27aeb451b2f16cd048",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:24.487887+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:05:36 GMT"
+      }
+    },
+    {
+      "slug": "marketing",
+      "name": "Marketing",
+      "parent_slug": "organization-maintainers",
+      "ancestors": [
+        "organization-maintainers"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/marketing/avatar.png",
+      "relative_path": "organization-maintainers/marketing/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 8630,
+      "sha256": "51f19a0a846773327c654088c153b3ef48f109c2078d8b09d3f037740d8c080f",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:26.860386+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:04:12 GMT"
+      }
+    },
+    {
+      "slug": "crm",
+      "name": "CRM",
+      "parent_slug": "marketing",
+      "ancestors": [
+        "organization-maintainers",
+        "marketing"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/marketing/crm/avatar.png",
+      "relative_path": "organization-maintainers/marketing/crm/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 7715,
+      "sha256": "71d919a4df4c8a8e1d235a90aed13f3fd2add3817b9704a8c337fffcf86cada6",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:22.221650+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:04:41 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-crm",
+      "name": "Lead Maintainers - CRM",
+      "parent_slug": "marketing",
+      "ancestors": [
+        "organization-maintainers",
+        "marketing"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/marketing/lead-maintainers-crm/avatar.png",
+      "relative_path": "organization-maintainers/marketing/lead-maintainers-crm/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 9503,
+      "sha256": "9172dc7d4847600f4862fe66c7f894549001d24ec885a0a220eeca4fb1b4a1a8",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:24.215102+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:04:50 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-marketing",
+      "name": "Maintainers - Marketing",
+      "parent_slug": "marketing",
+      "ancestors": [
+        "organization-maintainers",
+        "marketing"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/marketing/maintainers-marketing/avatar.png",
+      "relative_path": "organization-maintainers/marketing/maintainers-marketing/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 10532,
+      "sha256": "b95fcb659a1893c41e573139ad0193712498e684409c42725a9555ff8c7a86cb",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:26.280549+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:05:25 GMT"
+      }
+    },
+    {
+      "slug": "android",
+      "name": "Android",
+      "parent_slug": "mobile-apps",
+      "ancestors": [
+        "organization-maintainers",
+        "mobile-apps"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/mobile-apps/android/avatar.png",
+      "relative_path": "organization-maintainers/mobile-apps/android/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 10549,
+      "sha256": "0d72bd092a2feb35177428b39117bc93a8c4fd821f703c1d078ddd6b36f53793",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:21.213054+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:11:55 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-android",
+      "name": "Maintainers - Android",
+      "parent_slug": "android",
+      "ancestors": [
+        "organization-maintainers",
+        "mobile-apps",
+        "android"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/mobile-apps/android/maintainers-android/avatar.png",
+      "relative_path": "organization-maintainers/mobile-apps/android/maintainers-android/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 14557,
+      "sha256": "3062ff179d8ab38034d80fb51198d6d3a5713dc58e1be49ba5495d52cea25352",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:25.696326+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:15:44 GMT"
+      }
+    },
+    {
+      "slug": "apple-ios",
+      "name": "Apple/iOS",
+      "parent_slug": "mobile-apps",
+      "ancestors": [
+        "organization-maintainers",
+        "mobile-apps"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/mobile-apps/apple-ios/avatar.png",
+      "relative_path": "organization-maintainers/mobile-apps/apple-ios/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 12949,
+      "sha256": "ec1a3f0a5bfa70e93e8b4db5553f878db237464eacf4d068aacec93e0fd15670",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:21.227228+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:12:24 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-apple-ios",
+      "name": "Maintainers - Apple/iOS",
+      "parent_slug": "apple-ios",
+      "ancestors": [
+        "organization-maintainers",
+        "mobile-apps",
+        "apple-ios"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/mobile-apps/apple-ios/maintainers-apple-ios/avatar.png",
+      "relative_path": "organization-maintainers/mobile-apps/apple-ios/maintainers-apple-ios/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 16227,
+      "sha256": "a5ae706f704ffa073ef37703503615ba0e1624a8c90422edeff0cb213d89dfdd",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:25.504974+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:16:48 GMT"
+      }
+    },
+    {
+      "slug": "mobile-apps",
+      "name": "Mobile Apps",
+      "parent_slug": "organization-maintainers",
+      "ancestors": [
+        "organization-maintainers"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/mobile-apps/avatar.png",
+      "relative_path": "organization-maintainers/mobile-apps/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 8934,
+      "sha256": "af5971bf266a475e806754c48be3932541cdce57d20bfd3c697fd4263b01180f",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:26.980924+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:03:28 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-android",
+      "name": "Lead Maintainers - Android",
+      "parent_slug": "mobile-apps",
+      "ancestors": [
+        "organization-maintainers",
+        "mobile-apps"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/mobile-apps/lead-maintainers-android/avatar.png",
+      "relative_path": "organization-maintainers/mobile-apps/lead-maintainers-android/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 14868,
+      "sha256": "e0c32a3f9542ded1ba0af5c854024338f0405e22b7a0ab7526d785bd1de33968",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:23.576949+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:14:25 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-apple-ios",
+      "name": "Lead Maintainers - Apple/iOS",
+      "parent_slug": "mobile-apps",
+      "ancestors": [
+        "organization-maintainers",
+        "mobile-apps"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/mobile-apps/lead-maintainers-apple-ios/avatar.png",
+      "relative_path": "organization-maintainers/mobile-apps/lead-maintainers-apple-ios/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 16488,
+      "sha256": "573ac9dfda910cfc68bd8e100ada5c618690cf36d75e173d7e153dec1dfdb1fd",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:23.804670+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:12:47 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-mobile-apps",
+      "name": "Lead Maintainers - Mobile Apps",
+      "parent_slug": "mobile-apps",
+      "ancestors": [
+        "organization-maintainers",
+        "mobile-apps"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/mobile-apps/lead-maintainers-mobile-apps/avatar.png",
+      "relative_path": "organization-maintainers/mobile-apps/lead-maintainers-mobile-apps/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 12778,
+      "sha256": "58b60b51ce51ca3de78e1346dce9b342604ed1b849c4db840568fc416f8cfb69",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:24.815947+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:11:27 GMT"
+      }
+    },
+    {
+      "slug": "ai-applications",
+      "name": "AI Applications",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/ai-applications/avatar.png",
+      "relative_path": "organization-maintainers/research/ai-applications/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 202607,
+      "sha256": "30acc45b45d3235223ec8f45e128ca43776be4f9c80a76372e9b0af56ebf113c",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:19.916134+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:14:33 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-ai-applications",
+      "name": "Maintainers - AI Applications",
+      "parent_slug": "ai-applications",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "ai-applications"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/ai-applications/maintainers-ai-applications/avatar.png",
+      "relative_path": "organization-maintainers/research/ai-applications/maintainers-ai-applications/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 14904,
+      "sha256": "e8f40f2879c785fc13f6b127e18ee3991560576a8ae9ce9e3f2a882221d0da2d",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:25.437829+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:55:40 GMT"
+      }
+    },
+    {
+      "slug": "ai-builder",
+      "name": "AI Builder",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/ai-builder/avatar.png",
+      "relative_path": "organization-maintainers/research/ai-builder/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 188080,
+      "sha256": "29826bb7d4b25b78918f42ee760c9da9fe71e04dc6e370e51f1789bf5016656f",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:20.430594+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:14:08 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-ai-builder",
+      "name": "Maintainers - AI Builder",
+      "parent_slug": "ai-builder",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "ai-builder"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/ai-builder/maintainers-ai-builder/avatar.png",
+      "relative_path": "organization-maintainers/research/ai-builder/maintainers-ai-builder/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 16353,
+      "sha256": "74bf2067c317fba4ff040eac8a1a3e153019f9fe9740a3d6d3d5e51c015a3596",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:25.379245+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:57:52 GMT"
+      }
+    },
+    {
+      "slug": "ai-papers-index",
+      "name": "AI Papers & Index",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/ai-papers-index/avatar.png",
+      "relative_path": "organization-maintainers/research/ai-papers-index/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 194054,
+      "sha256": "184947e2f90fc6ed2fd5a25ec0262487a7409c07472ac42d9a03c5ae8dd1b2bd",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:20.592163+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:14:26 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-ai-papers-index",
+      "name": "Maintainers - AI Papers & Index",
+      "parent_slug": "ai-papers-index",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "ai-papers-index"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/ai-papers-index/maintainers-ai-papers-index/avatar.png",
+      "relative_path": "organization-maintainers/research/ai-papers-index/maintainers-ai-papers-index/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 18611,
+      "sha256": "b148df12ecfe36fdc78832ae6465f181d5812bae5d7a5d51e78de59853b3bfd0",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:25.439948+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:59:22 GMT"
+      }
+    },
+    {
+      "slug": "research",
+      "name": "Research",
+      "parent_slug": "organization-maintainers",
+      "ancestors": [
+        "organization-maintainers"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/avatar.png",
+      "relative_path": "organization-maintainers/research/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 15932,
+      "sha256": "b700294a26d97841fff22602c6c49c80507bacd24a0f21ed3a6cae70124e1214",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:26.665521+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 16:17:46 GMT"
+      }
+    },
+    {
+      "slug": "catalog-pipeline",
+      "name": "Catalog Pipeline",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/catalog-pipeline/avatar.png",
+      "relative_path": "organization-maintainers/research/catalog-pipeline/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 195427,
+      "sha256": "7343f44b5f496c2e47e9a6ea939ea999f3661812df0ac72495d8eb6d8cacc6d9",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:21.575768+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:15:48 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-catalog-pipeline",
+      "name": "Maintainers - Catalog Pipeline",
+      "parent_slug": "catalog-pipeline",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "catalog-pipeline"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/catalog-pipeline/maintainers-catalog-pipeline/avatar.png",
+      "relative_path": "organization-maintainers/research/catalog-pipeline/maintainers-catalog-pipeline/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 12181,
+      "sha256": "fda4f6e1e13db2a9603284229e56ec937a2c28f47fc4c5c30a527efaa3d28256",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:25.649345+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:00:52 GMT"
+      }
+    },
+    {
+      "slug": "cloud-agents",
+      "name": "Cloud Agents",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/cloud-agents/avatar.png",
+      "relative_path": "organization-maintainers/research/cloud-agents/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 185925,
+      "sha256": "29a19bbc732a2581d393d4e1d01ed572c44f3854cf619f1d23fb65596e818816",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:21.856650+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:12:09 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-cloud-agents",
+      "name": "Maintainers - Cloud Agents",
+      "parent_slug": "cloud-agents",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "cloud-agents"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/cloud-agents/maintainers-cloud-agents/avatar.png",
+      "relative_path": "organization-maintainers/research/cloud-agents/maintainers-cloud-agents/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 11649,
+      "sha256": "38c94724fc2ccb993186c6854d7466a2daeb9b56dcd1ca36125a5c930278548b",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:25.807696+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:02:37 GMT"
+      }
+    },
+    {
+      "slug": "data-quality",
+      "name": "Data Quality",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/data-quality/avatar.png",
+      "relative_path": "organization-maintainers/research/data-quality/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 18493,
+      "sha256": "2b4c9b590ad1244ca2032c893a526b166ac5b4072ea05a7c1b41d19dca5b618c",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:22.503569+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:51:50 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-data-quality",
+      "name": "Maintainers - Data Quality",
+      "parent_slug": "data-quality",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "data-quality"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/data-quality/maintainers-data-quality/avatar.png",
+      "relative_path": "organization-maintainers/research/data-quality/maintainers-data-quality/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 10645,
+      "sha256": "0d04e25ada34bd6b5164bffa82fe75c8326a4cbf855b0f4078575ece79d840ee",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:25.795691+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:05:06 GMT"
+      }
+    },
+    {
+      "slug": "datasets-benchmarks",
+      "name": "Datasets & Benchmarks",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/datasets-benchmarks/avatar.png",
+      "relative_path": "organization-maintainers/research/datasets-benchmarks/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 206771,
+      "sha256": "e235a1c3e689b9b471d74f66d22135120a5f82bb58c4833c3f22a066a31a50a8",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:22.945172+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:16:02 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-datasets-benchmarks",
+      "name": "Maintainers - Datasets & Benchmarks",
+      "parent_slug": "datasets-benchmarks",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "datasets-benchmarks"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/datasets-benchmarks/maintainers-datasets-benchmarks/avatar.png",
+      "relative_path": "organization-maintainers/research/datasets-benchmarks/maintainers-datasets-benchmarks/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 14591,
+      "sha256": "231314dc552d895fa8b73966f4f725a6f761321c2b3e3da1483702e109dea960",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:25.874634+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:08:12 GMT"
+      }
+    },
+    {
+      "slug": "funding-grants-sustainability",
+      "name": "Funding, Grants & Sustainability",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/funding-grants-sustainability/avatar.png",
+      "relative_path": "organization-maintainers/research/funding-grants-sustainability/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 197069,
+      "sha256": "1f311ce36b5e6506e5fa8ad0aaac071935d10be5cd8d5da33d4be1977507fcd4",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:23.213782+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:17:09 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-funding-grants-sustainability",
+      "name": "Maintainers - Funding, Grants & Sustainability",
+      "parent_slug": "funding-grants-sustainability",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "funding-grants-sustainability"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/funding-grants-sustainability/maintainers-funding-grants-sustainability/avatar.png",
+      "relative_path": "organization-maintainers/research/funding-grants-sustainability/maintainers-funding-grants-sustainability/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 12114,
+      "sha256": "e7e35c58db0fb0ac6551860cf4d554ea1ff8c88bb11a4ec620194a8e00fc57a1",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:25.956960+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:23:43 GMT"
+      }
+    },
+    {
+      "slug": "hardware-infrastructure",
+      "name": "Hardware & Infrastructure",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/hardware-infrastructure/avatar.png",
+      "relative_path": "organization-maintainers/research/hardware-infrastructure/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 180465,
+      "sha256": "89ca3da7307e20161c4e5363041c21b1f91b2d825ccdf022512519753d5884f9",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:23.631711+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:18:12 GMT"
+      }
+    },
+    {
+      "slug": "gpu-compute",
+      "name": "GPU & Compute",
+      "parent_slug": "hardware-infrastructure",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "hardware-infrastructure"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/hardware-infrastructure/gpu-compute/avatar.png",
+      "relative_path": "organization-maintainers/research/hardware-infrastructure/gpu-compute/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 189582,
+      "sha256": "dff8fbb2a9dc9b838b17d99ecc84a23deb73fce389bc3196897c28406a445130",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:23.712419+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:17:16 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-gpu-compute",
+      "name": "Maintainers - GPU & Compute",
+      "parent_slug": "gpu-compute",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "hardware-infrastructure",
+        "gpu-compute"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/hardware-infrastructure/gpu-compute/maintainers-gpu-compute/avatar.png",
+      "relative_path": "organization-maintainers/research/hardware-infrastructure/gpu-compute/maintainers-gpu-compute/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 13185,
+      "sha256": "4dfa54a8155ad3c0cb6c7a9aeeb4fe43633c4bc6d8b320051b53adaa4d5e1dcb",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:26.075417+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:26:25 GMT"
+      }
+    },
+    {
+      "slug": "hardware",
+      "name": "Hardware",
+      "parent_slug": "hardware-infrastructure",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "hardware-infrastructure"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/hardware-infrastructure/hardware/avatar.png",
+      "relative_path": "organization-maintainers/research/hardware-infrastructure/hardware/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 10474,
+      "sha256": "df553563f31594b61521491e89f22cebda36bd52fdc368946fcb1d9ec8c491bf",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:23.289775+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:26:53 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-hardware",
+      "name": "Maintainers - Hardware",
+      "parent_slug": "hardware",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "hardware-infrastructure",
+        "hardware"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/hardware-infrastructure/hardware/maintainers-hardware/avatar.png",
+      "relative_path": "organization-maintainers/research/hardware-infrastructure/hardware/maintainers-hardware/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 11635,
+      "sha256": "5b7cd333fc16f8483b25c8408cb9a21a1246a613dc3f7364e8e504e125b7f597",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:26.013066+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:27:14 GMT"
+      }
+    },
+    {
+      "slug": "hosting-storage",
+      "name": "Hosting & Storage",
+      "parent_slug": "hardware-infrastructure",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "hardware-infrastructure"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/hardware-infrastructure/hosting-storage/avatar.png",
+      "relative_path": "organization-maintainers/research/hardware-infrastructure/hosting-storage/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 200961,
+      "sha256": "8900eccb2b436ac12dc67d2df9211f25d9df7d169fe5f0c6f66c7b6fbaa5ecdb",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:23.647375+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:18:19 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-hosting-storage",
+      "name": "Maintainers - Hosting & Storage",
+      "parent_slug": "hosting-storage",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "hardware-infrastructure",
+        "hosting-storage"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/hardware-infrastructure/hosting-storage/maintainers-hosting-storage/avatar.png",
+      "relative_path": "organization-maintainers/research/hardware-infrastructure/hosting-storage/maintainers-hosting-storage/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 12495,
+      "sha256": "798a54808bae65ca2b693e03f8b66d865005f1053d89ab41a955c02b91cea279",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:26.162972+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:27:45 GMT"
+      }
+    },
+    {
+      "slug": "inference-engines",
+      "name": "Inference Engines",
+      "parent_slug": "hardware-infrastructure",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "hardware-infrastructure"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/hardware-infrastructure/inference-engines/avatar.png",
+      "relative_path": "organization-maintainers/research/hardware-infrastructure/inference-engines/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 200677,
+      "sha256": "489fd824e59060103ef6f8f48f26b397de37e5511a75473470eefb07ae60eadf",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:23.833948+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:18:26 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-inference-engines",
+      "name": "Maintainers - Inference Engines",
+      "parent_slug": "inference-engines",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "hardware-infrastructure",
+        "inference-engines"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/hardware-infrastructure/inference-engines/maintainers-inference-engines/avatar.png",
+      "relative_path": "organization-maintainers/research/hardware-infrastructure/inference-engines/maintainers-inference-engines/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 12245,
+      "sha256": "754aa29743b624eb6ee994d7b7fb821e972321b7187ac8238901adba548588ff",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:26.284147+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:28:19 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-hardware",
+      "name": "Lead Maintainers - Hardware",
+      "parent_slug": "hardware-infrastructure",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "hardware-infrastructure"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/hardware-infrastructure/lead-maintainers-hardware/avatar.png",
+      "relative_path": "organization-maintainers/research/hardware-infrastructure/lead-maintainers-hardware/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 11536,
+      "sha256": "fecc5cdb47b6e9ed59542aade3953a76cfd6d5af1cf8f923eb9c68fb2c405f13",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:24.261661+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:28:39 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-ai-applications",
+      "name": "Lead Maintainers - AI Applications",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/lead-maintainers-ai-applications/avatar.png",
+      "relative_path": "organization-maintainers/research/lead-maintainers-ai-applications/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 225894,
+      "sha256": "14937e677cb832fc42f8bf56fe26700675612e7f833daf0954733c1e1132aed3",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:23.741585+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:19:42 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-ai-builder",
+      "name": "Lead Maintainers - AI Builder",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/lead-maintainers-ai-builder/avatar.png",
+      "relative_path": "organization-maintainers/research/lead-maintainers-ai-builder/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 212373,
+      "sha256": "332b24bd60f392ce19974384801026388e55501038dff7bbc4fd860180f36da0",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:23.767631+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:18:33 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-ai-papers-index",
+      "name": "Lead Maintainers - AI Papers & Index",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/lead-maintainers-ai-papers-index/avatar.png",
+      "relative_path": "organization-maintainers/research/lead-maintainers-ai-papers-index/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 217476,
+      "sha256": "2b94b989e0ff733de3046c51b30bc14bc917801d55f6ec122ad4b7f91b1ccc40",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:23.771560+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:19:34 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-catalog-pipeline",
+      "name": "Lead Maintainers - Catalog Pipeline",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/lead-maintainers-catalog-pipeline/avatar.png",
+      "relative_path": "organization-maintainers/research/lead-maintainers-catalog-pipeline/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 212376,
+      "sha256": "fdeae6a6178afff2cf29cc74dc13bff035910ac735eae32c203c6be08d9cadfa",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:24.004138+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:19:50 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-cloud-agents",
+      "name": "Lead Maintainers - Cloud Agents",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/lead-maintainers-cloud-agents/avatar.png",
+      "relative_path": "organization-maintainers/research/lead-maintainers-cloud-agents/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 206747,
+      "sha256": "c0f3ad6abdf1a1cd6615c12ecab5d220c9735276380e2de0ab08e1bd672bc752",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:24.382780+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:19:58 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-data-quality",
+      "name": "Lead Maintainers - Data Quality",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/lead-maintainers-data-quality/avatar.png",
+      "relative_path": "organization-maintainers/research/lead-maintainers-data-quality/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 16053,
+      "sha256": "64223f5ee94609044f51f327cb0b8c50b7e143b6f593bfe28c0fe33eb753119b",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:24.134322+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:53:10 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-datasets-benchmarks",
+      "name": "Lead Maintainers - Datasets & Benchmarks",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/lead-maintainers-datasets-benchmarks/avatar.png",
+      "relative_path": "organization-maintainers/research/lead-maintainers-datasets-benchmarks/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 223127,
+      "sha256": "d32274d18391f9fd8a11bd47f72b2598ba6f0186c18163fdd6419042aab77f2e",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:24.463762+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:24:13 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-funding-grants-sustainability",
+      "name": "Lead Maintainers - Funding, Grants & Sustainability",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/lead-maintainers-funding-grants-sustainability/avatar.png",
+      "relative_path": "organization-maintainers/research/lead-maintainers-funding-grants-sustainability/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 217170,
+      "sha256": "65032d35c5fe5f7d881e6f1aa1b3bdf75b8c36aac0e77a006752abb955fb2288",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:24.800817+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:24:23 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-hardware-infrastructure",
+      "name": "Lead Maintainers - Hardware & Infrastructure",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/lead-maintainers-hardware-infrastructure/avatar.png",
+      "relative_path": "organization-maintainers/research/lead-maintainers-hardware-infrastructure/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 205212,
+      "sha256": "6648ffddbc837759de3f274c5e5833141a2155ac6f8ef638c17cc6320eef2c1f",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:24.473932+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:26:07 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-market-competitive-intelligence",
+      "name": "Lead Maintainers - Market & Competitive Intelligence",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/lead-maintainers-market-competitive-intelligence/avatar.png",
+      "relative_path": "organization-maintainers/research/lead-maintainers-market-competitive-intelligence/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 214675,
+      "sha256": "fb7d9aecf7672f2ad44c69328ebfa6883ed663a87b9d6866a401b4e8a29b4a9a",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:24.765488+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:26:11 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-research",
+      "name": "Lead Maintainers - Research",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/lead-maintainers-research/avatar.png",
+      "relative_path": "organization-maintainers/research/lead-maintainers-research/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 209685,
+      "sha256": "afc7f3d315663e423a9abe548a17a48c5390be326de5a1a2db68bbb6a16660b0",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:25.181154+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:26:21 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-schema",
+      "name": "Lead Maintainers - Schema",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/lead-maintainers-schema/avatar.png",
+      "relative_path": "organization-maintainers/research/lead-maintainers-schema/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 11227,
+      "sha256": "6e54c93d0e440cb843d7ff1b48420a2641036d7873d21c4483c40edec819b25c",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:24.785545+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:08:37 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-universal-asset-discovery",
+      "name": "Lead Maintainers - Universal Asset Discovery",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/lead-maintainers-universal-asset-discovery/avatar.png",
+      "relative_path": "organization-maintainers/research/lead-maintainers-universal-asset-discovery/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 13334,
+      "sha256": "6abdd65a3e520b2c8a6f3e1e935853e781c139d43dfb465d5c00f03e67a5a426",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:25.031127+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:09:00 GMT"
+      }
+    },
+    {
+      "slug": "market-competitive-intelligence",
+      "name": "Market & Competitive Intelligence",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/market-competitive-intelligence/avatar.png",
+      "relative_path": "organization-maintainers/research/market-competitive-intelligence/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 197996,
+      "sha256": "dfb3471c08f56251180c57593c73d1f171cd7f6214c8fd8be536f06983f2e071",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:26.866096+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:28:18 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-market-competitive-intelligence",
+      "name": "Maintainers - Market & Competitive Intelligence",
+      "parent_slug": "market-competitive-intelligence",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "market-competitive-intelligence"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/market-competitive-intelligence/maintainers-market-competitive-intelligence/avatar.png",
+      "relative_path": "organization-maintainers/research/market-competitive-intelligence/maintainers-market-competitive-intelligence/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 10506,
+      "sha256": "3ab3f31a41f2a0a7318f41cea9e75b4f03b9821990e606bc9e64eae48318ab2c",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:26.247519+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:10:14 GMT"
+      }
+    },
+    {
+      "slug": "research-maintainers",
+      "name": "Research Maintainers",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/research-maintainers/avatar.png",
+      "relative_path": "organization-maintainers/research/research-maintainers/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 194788,
+      "sha256": "6dfa708d9c603d1ed7399a7c136920575b5f503e77f2e09031ad1f685cc6efff",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:27.328876+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:30:30 GMT"
+      }
+    },
+    {
+      "slug": "schema",
+      "name": "Schema",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/schema/avatar.png",
+      "relative_path": "organization-maintainers/research/schema/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 11050,
+      "sha256": "f594f4948598a0c41e698762c8c4f85c7e5aa1109e591c6afa1a9a962a457643",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:27.138847+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:09:36 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-schema",
+      "name": "Maintainers - Schema",
+      "parent_slug": "schema",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "schema"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/schema/maintainers-schema/avatar.png",
+      "relative_path": "organization-maintainers/research/schema/maintainers-schema/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 13093,
+      "sha256": "9f29a0ea339a07581389c09a347d31f96fd898cc820cf329b42c9ea93ab6a579",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:26.393927+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:24:06 GMT"
+      }
+    },
+    {
+      "slug": "universal-asset-discovery",
+      "name": "Universal Asset Discovery",
+      "parent_slug": "research",
+      "ancestors": [
+        "organization-maintainers",
+        "research"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/universal-asset-discovery/avatar.png",
+      "relative_path": "organization-maintainers/research/universal-asset-discovery/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 14170,
+      "sha256": "6ff61c405b7da23ad9fbe045c2e372eb892f3cfa7244e9be0fa881b8d60da252",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:27.235120+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:09:54 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-universal-asset-discovery",
+      "name": "Maintainers - Universal Asset Discovery",
+      "parent_slug": "universal-asset-discovery",
+      "ancestors": [
+        "organization-maintainers",
+        "research",
+        "universal-asset-discovery"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/research/universal-asset-discovery/maintainers-universal-asset-discovery/avatar.png",
+      "relative_path": "organization-maintainers/research/universal-asset-discovery/maintainers-universal-asset-discovery/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 14996,
+      "sha256": "2f93373de0bb4fcf72ca7a2a0c47999ce81b857a895f72deb0cc092801ee0a34",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:26.346396+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:25:31 GMT"
+      }
+    },
+    {
+      "slug": "websites",
+      "name": "Websites",
+      "parent_slug": "organization-maintainers",
+      "ancestors": [
+        "organization-maintainers"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/websites/avatar.png",
+      "relative_path": "organization-maintainers/websites/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 9324,
+      "sha256": "b41f6caaceea1828d2f6dfbc091cc018c65099768c3d19da398f9b7a46803454",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:27.274787+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:03:18 GMT"
+      }
+    },
+    {
+      "slug": "contributor-leaderboard",
+      "name": "Contributor Leaderboard",
+      "parent_slug": "websites",
+      "ancestors": [
+        "organization-maintainers",
+        "websites"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/websites/contributor-leaderboard/avatar.png",
+      "relative_path": "organization-maintainers/websites/contributor-leaderboard/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 5563,
+      "sha256": "2783eea5bfd82146b6a510b0ed8d6b69922981ff8da1ecb8decfe9e3d2528b12",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:22.178000+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:08:19 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-contributor-leaderboard",
+      "name": "Maintainers - Contributor Leaderboard",
+      "parent_slug": "contributor-leaderboard",
+      "ancestors": [
+        "organization-maintainers",
+        "websites",
+        "contributor-leaderboard"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/websites/contributor-leaderboard/maintainers-contributor-leaderboard/avatar.png",
+      "relative_path": "organization-maintainers/websites/contributor-leaderboard/maintainers-contributor-leaderboard/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 7965,
+      "sha256": "65259c87bc397156c857ba68ad72581c8c83288c5009435d8e17bab43dfa1781",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:25.811602+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:09:39 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-contributor-leaderboard",
+      "name": "Lead Maintainers - Contributor Leaderboard",
+      "parent_slug": "websites",
+      "ancestors": [
+        "organization-maintainers",
+        "websites"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/websites/lead-maintainers-contributor-leaderboard/avatar.png",
+      "relative_path": "organization-maintainers/websites/lead-maintainers-contributor-leaderboard/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 5751,
+      "sha256": "e795075f52e28ee4ab5eef7adca225970ac172ff4925025acaf2827a9c2a3d54",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:24.249607+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:09:29 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-main-website",
+      "name": "Lead Maintainers - Main Website",
+      "parent_slug": "websites",
+      "ancestors": [
+        "organization-maintainers",
+        "websites"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/websites/lead-maintainers-main-website/avatar.png",
+      "relative_path": "organization-maintainers/websites/lead-maintainers-main-website/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 12681,
+      "sha256": "0b5a749eed6b5224cb687a406121e5b8cf15696a86dfec15c0977bf7763febb3",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:24.414796+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:19:27 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-voice-builder",
+      "name": "Lead Maintainers - Voice Builder",
+      "parent_slug": "websites",
+      "ancestors": [
+        "organization-maintainers",
+        "websites"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/websites/lead-maintainers-voice-builder/avatar.png",
+      "relative_path": "organization-maintainers/websites/lead-maintainers-voice-builder/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 10334,
+      "sha256": "b33fa0d1c028759055546162b229f1dcbb9acde4eff28d5179ad96c6c047a056",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:24.898446+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:09:03 GMT"
+      }
+    },
+    {
+      "slug": "lead-maintainers-websites",
+      "name": "Lead Maintainers - Websites",
+      "parent_slug": "websites",
+      "ancestors": [
+        "organization-maintainers",
+        "websites"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/websites/lead-maintainers-websites/avatar.png",
+      "relative_path": "organization-maintainers/websites/lead-maintainers-websites/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 10371,
+      "sha256": "a45660fa5bf589ae027df6f7c2f9da6c410317a286914b563575dfd8b41d116a",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:24.926206+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:07:55 GMT"
+      }
+    },
+    {
+      "slug": "main-website",
+      "name": "Main Website",
+      "parent_slug": "websites",
+      "ancestors": [
+        "organization-maintainers",
+        "websites"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/websites/main-website/avatar.png",
+      "relative_path": "organization-maintainers/websites/main-website/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 182061,
+      "sha256": "fcef9f1cf6fec871a417af4f06b8822d5fd5592710a46021f5b546d02d266783",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:25.303592+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Fri, 30 Oct 2026 01:28:13 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-main-website",
+      "name": "Maintainers - Main Website",
+      "parent_slug": "main-website",
+      "ancestors": [
+        "organization-maintainers",
+        "websites",
+        "main-website"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/websites/main-website/maintainers-main-website/avatar.png",
+      "relative_path": "organization-maintainers/websites/main-website/maintainers-main-website/avatar.png",
+      "format": "png",
+      "width": 400,
+      "height": 400,
+      "bytes": 12738,
+      "sha256": "07ef64f75503eb4909886a2e480713573d6c04e494077731a783551b2bb650ed",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:26.250744+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 18:21:23 GMT"
+      }
+    },
+    {
+      "slug": "voice-builder",
+      "name": "Voice Builder",
+      "parent_slug": "websites",
+      "ancestors": [
+        "organization-maintainers",
+        "websites"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/websites/voice-builder/avatar.png",
+      "relative_path": "organization-maintainers/websites/voice-builder/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 8207,
+      "sha256": "d07c54ae537a81df7c1d446967041609be908ce5aedbef3c48384cf43c7b77fe",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:27.274508+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:08:30 GMT"
+      }
+    },
+    {
+      "slug": "maintainers-voice-builder",
+      "name": "Maintainers - Voice Builder",
+      "parent_slug": "voice-builder",
+      "ancestors": [
+        "organization-maintainers",
+        "websites",
+        "voice-builder"
+      ],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/organization-maintainers/websites/voice-builder/maintainers-voice-builder/avatar.png",
+      "relative_path": "organization-maintainers/websites/voice-builder/maintainers-voice-builder/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 11917,
+      "sha256": "ffeacc427a7a783ff4133b9063065149dbe8dbdcc814d1497db00e6ccf342cae",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:26.323608+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:08:45 GMT"
+      }
+    },
+    {
+      "slug": "review-leads",
+      "name": "Review Leads",
+      "parent_slug": null,
+      "ancestors": [],
+      "visibility": "visible",
+      "path": "graphics/team-avatars/review-leads/avatar.png",
+      "relative_path": "review-leads/avatar.png",
+      "format": "png",
+      "width": 460,
+      "height": 460,
+      "bytes": 32621,
+      "sha256": "2c743f3afef084a836b3c07644b6e20670d6a1af1ec25408d05f200f6061ae05",
+      "retrieval_date": "2026-12-19",
+      "retrieved_at": "2026-12-19T17:08:27.128727+00:00",
+      "provenance": {
+        "source": "GitHub GraphQL Team.avatarUrl(size: 512)",
+        "upload_date": "unknown",
+        "author": "unknown",
+        "http_last_modified": "Thu, 17 Dec 2026 17:45:10 GMT"
+      }
+    }
+  ]
+}

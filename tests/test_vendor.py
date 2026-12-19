@@ -106,12 +106,12 @@ class VendorPathContainmentTest(unittest.TestCase):
         self.assertEqual(sibling_font.read_bytes(), (self.kit / "fonts" / vendor.FONT_FILES[0]).read_bytes())
         self.assertEqual(sibling_licence.read_bytes(), (self.kit / "fonts" / vendor.FONT_LICENCES[0]).read_bytes())
         self.assertCountEqual(
-            updater.changed,
+            [Path(p).as_posix() for p in updater.changed],
             [
-                "src/brand/tokens.css",
-                "public/fonts/fonts.css",
-                f"public/fonts/{vendor.FONT_FILES[0]}",
-                f"public/fonts/{vendor.FONT_LICENCES[0]}",
+                Path("src/brand/tokens.css").as_posix(),
+                Path("public/fonts/fonts.css").as_posix(),
+                Path(f"public/fonts/{vendor.FONT_FILES[0]}").as_posix(),
+                Path(f"public/fonts/{vendor.FONT_LICENCES[0]}").as_posix(),
             ],
         )
 
