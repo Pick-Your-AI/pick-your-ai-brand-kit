@@ -76,6 +76,22 @@ class Vendor:
             if rel.startswith(".github/workflows/") and path.suffix in (".yml", ".yaml"):
                 self.update_workflow(path)
 
+    def _resolve_kit_source(self, kind: str) -> Path | None:
+        kind_path = Path(kind)
+        if not kind or not kind_path.parts or kind_path.is_absolute() or ".." in kind_path.parts:
+            return None
+        kit_root = self.kit.resolve()
+        candidate = self.kit
+        for part in kind_path.parts:
+            candidate = candidate / part
+            # Reject every symlinked component (even inside the kit); the kit ships no symlinks.
+            if candidate.is_symlink():
+                return None
+        source = candidate.resolve()
+        if not source.is_relative_to(kit_root):
+            return None
+        return source
+
     def update_vendored(self, path: Path) -> None:
         try:
             head = "\n".join(path.read_text(encoding="utf-8").splitlines()[:3])
@@ -85,7 +101,10 @@ class Vendor:
         if not match:
             return
         kind = match.group(4)
-        source = self.kit / kind
+        source = self._resolve_kit_source(kind)
+        if source is None:
+            print(f"warning: {path.relative_to(self.repo)} names unsafe path {kind}", file=sys.stderr)
+            return
         if not source.is_file():
             print(f"warning: {path.relative_to(self.repo)} names {kind}, which this kit does not ship", file=sys.stderr)
             return
