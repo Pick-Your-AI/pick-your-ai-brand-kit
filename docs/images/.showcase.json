@@ -1,0 +1,149 @@
+{
+ "config_sha256": "300b5450ece5975a6c6b35a7550fd3e8921fad5cd5d31a727fdd69af2f4db4e1",
+ "evidence": {
+  "config_sha256": "300b5450ece5975a6c6b35a7550fd3e8921fad5cd5d31a727fdd69af2f4db4e1",
+  "inputs": {
+   "description": "Build and validate Pick Your AI design tokens, logos, self-hosted fonts, brand guidelines, and CI checks.",
+   "icon_sha256": "260b3323c5e4480e9ff0adc051a5eaae9eeda37258bbf50a7ad6346fde3d94fc",
+   "language": "Python",
+   "license": "MIT",
+   "override_sha256": "779c45f1477643091b1a16be63bff82adfdb19288bdf1a810f64f4949c6eb1c6",
+   "owner": "Pick-Your-AI",
+   "repo": "pick-your-ai-brand-kit",
+   "topics": [
+    "accessibility",
+    "brand-guidelines",
+    "brand-kit",
+    "design-tokens",
+    "logo",
+    "pick-your-ai",
+    "python",
+    "typography"
+   ],
+   "type": "workspace",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "cbe02b82cbd4a6cd22f46848485ad6a4ae6eaae2fd72ecac5c0800b93de24ebe"
+   },
+   "docs/images/banner.png": {
+    "sha256": "a1916fe1b32e890f44182b7cacd034832f1852d61145bcf0db3da3b38862784b"
+   },
+   "docs/images/card.svg": {
+    "sha256": "818ee6a1f29a126f2e832c1d903681f9acedf1d1315b9bf761c82d03172f127e"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "1c2cea08fd0abf496acfe09af430db349bf6e2a88746731c377af3a4ea108270",
+ "inputs": {
+  "description": "Build and validate Pick Your AI design tokens, logos, self-hosted fonts, brand guidelines, and CI checks.",
+  "icon_sha256": "260b3323c5e4480e9ff0adc051a5eaae9eeda37258bbf50a7ad6346fde3d94fc",
+  "language": "Python",
+  "license": "MIT",
+  "override_sha256": "779c45f1477643091b1a16be63bff82adfdb19288bdf1a810f64f4949c6eb1c6",
+  "owner": "Pick-Your-AI",
+  "repo": "pick-your-ai-brand-kit",
+  "topics": [
+   "accessibility",
+   "brand-guidelines",
+   "brand-kit",
+   "design-tokens",
+   "logo",
+   "pick-your-ai",
+   "python",
+   "typography"
+  ],
+  "type": "workspace",
+  "visibility": "public"
+ },
+ "outputs": {
+  "README.md": {
+   "bytes": 7716,
+   "fingerprint": "1c2cea08fd0abf496acfe09af430db349bf6e2a88746731c377af3a4ea108270",
+   "repository_id": 1489264279,
+   "sha256": "cbe02b82cbd4a6cd22f46848485ad6a4ae6eaae2fd72ecac5c0800b93de24ebe"
+  },
+  "banner.png": {
+   "bytes": 109966,
+   "chips": [
+    {
+     "box": [
+      520,
+      240.1,
+      150.7,
+      38
+     ],
+     "kind": "key",
+     "source": "override",
+     "text": "WCAG 2.2 AA"
+    },
+    {
+     "box": [
+      682.7,
+      240.1,
+      164.4,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "Design Tokens"
+    },
+    {
+     "box": [
+      859.1,
+      240.1,
+      96.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "Python"
+    }
+   ],
+   "fingerprint": "1c2cea08fd0abf496acfe09af430db349bf6e2a88746731c377af3a4ea108270",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1489264279,
+   "scale": 2,
+   "sha256": "a1916fe1b32e890f44182b7cacd034832f1852d61145bcf0db3da3b38862784b"
+  },
+  "card.svg": {
+   "bytes": 29861,
+   "fingerprint": "1c2cea08fd0abf496acfe09af430db349bf6e2a88746731c377af3a4ea108270",
+   "repository_id": 1489264279,
+   "sha256": "818ee6a1f29a126f2e832c1d903681f9acedf1d1315b9bf761c82d03172f127e"
+  }
+ },
+ "provenance": {
+  "fingerprint": "1c2cea08fd0abf496acfe09af430db349bf6e2a88746731c377af3a4ea108270",
+  "first_run_at": "2026-12-18T01:52:47Z",
+  "last_changed_at": "2026-12-18T20:27:54Z",
+  "last_run_at": "2026-12-18T20:27:54Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 3,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "Pick-Your-AI/pick-your-ai-brand-kit",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
