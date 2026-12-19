@@ -1,8 +1,8 @@
 # Contributing
 
-Follow the [organization contribution rules](https://github.com/Pick-Your-AI/.github/blob/main/CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Changes use branches and pull requests (`contrib/<handle>/<topic>` or a short topic branch). An independent approval of the latest push is required before merge. Never bypass reviews or branch protections.
+Follow the [organization contribution rules](https://github.com/Pick-Your-AI/.github/blob/main/CONTRIBUTING.md) for branch naming, required checks, independent review and merging. See [AGENTS.md](AGENTS.md) for repository-specific guidance.
 
-Search [README.md](README.md), [CHANGELOG.md](CHANGELOG.md), and [llms.txt](llms.txt) before proposing changes. Do not alter brand tokens, logos, or `adopters.json` without matching tests and decision records.
+Search [README.md](README.md), [CHANGELOG.md](CHANGELOG.md), and [llms.txt](llms.txt) before proposing changes. Start a Decision issue for a new colour, font, logo variant or a change to a brand rule. When updating `adopters.json`, run `python scripts/check_adopters.py`.
 
 ## Local checks
 
