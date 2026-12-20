@@ -344,7 +344,8 @@ class Config:
                 "label": label,
                 "check": entry["check"],
                 "paths": [glob_to_regex(str(p)) for p in paths],
-                "values": {"*"} if "*" in values else {normalise_value(str(v)) for v in values},
+                "values": {normalise_value(str(v)) for v in values},
+                "argb_values": {normalise_value(str(v), argb=True) for v in values},
             }
         )
 
@@ -357,14 +358,17 @@ class Config:
                 continue
             if not any(rx.match(finding.path) for rx in entry["paths"]):
                 continue
-            if "*" in entry["values"] or normalise_value(finding.value) in entry["values"]:
+            # One exception can cover both Android XML and CSS paths.
+            argb = finding.check == "colour" and Path(finding.path).suffix.lower() in XML_EXT
+            values = entry["argb_values"] if argb else entry["values"]
+            if "*" in values or normalise_value(finding.value, argb=argb) in values:
                 return entry["label"]
         return None
 
 
-def normalise_value(value: str) -> str:
+def normalise_value(value: str, argb: bool = False) -> str:
     value = value.strip().lower()
-    rgb = parse_colour(value)
+    rgb = parse_colour(value, argb=argb)
     return rgb or value
 
 
@@ -379,8 +383,8 @@ def parse_colour(token: str, argb: bool = False) -> str | None:
         if not re.fullmatch(r"[0-9a-f]{3,8}", digits) or len(digits) not in (3, 4, 6, 8):
             return None
         if len(digits) in (3, 4):
-            digits = "".join(ch * 2 for ch in digits[:3])
-        elif len(digits) == 8 and argb:
+            digits = "".join(ch * 2 for ch in digits)
+        if len(digits) == 8 and argb:
             digits = digits[2:]
         return "#" + digits[:6]
     match = FUNC_RE.fullmatch(token)
