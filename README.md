@@ -31,7 +31,7 @@
 
 The single source for how Pick Your AI looks and sounds: logo, colours, type, voice, image rules, the shared design tokens every project imports, and the CI check that keeps projects in line with them.
 
-**Current release: [v1.0.1](CHANGELOG.md).** Decided in [`decisions/`](decisions/README.md), tracked in the [Program issue](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/issues/1).
+**Current release: [v1.0.2](CHANGELOG.md).** Decided in [`decisions/`](decisions/README.md), tracked in the [Program issue](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/issues/1).
 
 > [!NOTE]
 > Pick Your AI is a volunteer project that is being set up as a non-profit. Any new colour, font, logo variant, or rule change starts as a Decision issue in this repository rather than a local edit in an adopting project ([decisions/README.md](decisions/README.md#changing-a-decision)).
@@ -57,7 +57,7 @@ The single source for how Pick Your AI looks and sounds: logo, colours, type, vo
 | [`templates/`](templates/) | The `AGENTS.md` brand section, the caller workflow, and an example `.brand-check.yml` |
 | [`scripts/`](scripts/) | Token build, logo build, kit self-check, `brand-check`, vendoring, adopter check, and enforce-rollout tools (Python 3, standard library plus PyYAML) |
 | [`AGENTS.md`](AGENTS.md) | How agents and contributors use, verify, and change the kit |
-| [`llms.txt`](llms.txt), [`CHANGELOG.md`](CHANGELOG.md) | Compact agent index and release history (v1.0.0, v1.0.1) |
+| [`llms.txt`](llms.txt), [`CHANGELOG.md`](CHANGELOG.md) | Compact agent index and release history (v1.0.0, v1.0.1, v1.0.2) |
 
 ## Install
 

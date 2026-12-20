@@ -10,6 +10,7 @@ All notable changes to the brand kit. Versions follow semantic versioning: patch
 - `pick-your-ai-asset-discovery` in `adopters.json`: its dashboard vendors `tokens.css` and `fonts.css`, so releases open pin-bump pull requests there too ([#37](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/37)).
 - `CONTRIBUTING.md`: repository contribution guide ([#52](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/52)).
 - `graphics/team-avatars/`: archived public GitHub team avatars and manifest ([#54](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/54)).
+- Quiet specialist reviews and final merge review workflows and scripts (`.github/workflows/pullfrog-routine.yml`, `.github/workflows/pullfrog-final.yml`, `.github/scripts/pullfrog_{context,routine,final}.py`) ([#59](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/59)).
 
 ### Changed
 
