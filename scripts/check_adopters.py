@@ -7,7 +7,7 @@
 Public adopters are listed by name. Private adopters are listed by immutable repository ID only,
 so this public repository never names them. --live needs an authenticated `gh` CLI that can read
 the organization's repositories. It reports a private repository by ID only and exits 1 when a
-repository vendors kit files without being on the list.
+repository that vendors kit files is missing or an entry uses the wrong type of identifier.
 """
 
 from __future__ import annotations
@@ -79,6 +79,8 @@ def compare(data: dict, vendors: dict[int, dict]) -> dict[str, list[str]]:
             missing.append(label(rid, r))
         if listed and not r["vendors"]:
             stale.append(label(rid, r))
+        if r["private"] and r["name"].lower() in listed_names:
+            misplaced.append(f"{label(rid, r)}: list it by ID only")
         if not r["private"] and rid in listed_ids:
             misplaced.append(f"{r['name']} is public: list it by name")
     known = {rid for rid in vendors}
