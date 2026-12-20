@@ -236,7 +236,8 @@ class Kit:
 
 
 def glob_to_regex(pattern: str) -> re.Pattern:
-    pattern = pattern.strip().lstrip("./")
+    # Strip path prefixes, keeping the leading dot in names like .next.
+    pattern = re.sub(r"^(?:\./|/)+", "", pattern.strip())
     out, i = "", 0
     while i < len(pattern):
         if pattern.startswith("**/", i):

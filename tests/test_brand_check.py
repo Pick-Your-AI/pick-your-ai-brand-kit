@@ -122,6 +122,13 @@ class CleanRepositoryTest(unittest.TestCase):
         self.assertEqual([(f.check, f.path, f.value) for f in report.findings], [])
         self.assertEqual(report.config_problems, [])
 
+    def test_ignore_next_build_output_without_hiding_source(self) -> None:
+        for folder in (".next", "next"):
+            (self.repo / folder).mkdir()
+            (self.repo / folder / "page.css").write_text("a { color: #123456; }", encoding="utf-8")
+        report = brand_check.run(self.repo, ROOT, "enforce", None, today=TODAY)
+        self.assertEqual([(f.check, f.path) for f in report.findings], [("colour", "next/page.css")])
+
     def test_older_minor_release_is_only_a_warning(self) -> None:
         tokens = self.repo / "src" / "brand" / "tokens.css"
         major = kitlib.kit_version(kitlib.load_tokens()).split(".")[0]
@@ -177,6 +184,9 @@ class ParsingTest(unittest.TestCase):
         self.assertFalse(rx("dist/**").match("src/dist.css"))
         self.assertTrue(rx("src/*.css").match("src/a.css"))
         self.assertFalse(rx("src/*.css").match("src/deep/a.css"))
+        for pattern in (".github/**", "./.github/**", "/.github/**"):
+            self.assertTrue(rx(pattern).match(".github/banner.svg"), pattern)
+            self.assertFalse(rx(pattern).match("github/banner.svg"), pattern)
 
     def test_allow_entry_more_than_180_days_away_is_rejected(self) -> None:
         folder = Path(tempfile.mkdtemp())
