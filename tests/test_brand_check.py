@@ -129,6 +129,26 @@ class CleanRepositoryTest(unittest.TestCase):
         report = brand_check.run(self.repo, ROOT, "enforce", None, today=TODAY)
         self.assertEqual([(f.check, f.path) for f in report.findings], [("colour", "next/page.css")])
 
+    def test_colour_exception_uses_the_file_alpha_position(self) -> None:
+        (self.repo / ".brand-check.yml").write_text(
+            "allow:\n  - check: colour\n    paths: ['colors.xml', 'colors.css']\n"
+            "    values: ['#FF00FF00']\n    reason: Legacy colour\n"
+            "    issue: https://example.org/1\n    approved_by: '@x'\n    expires: 2027-03-01\n",
+            encoding="utf-8",
+        )
+        # In Android XML the first byte is alpha. In CSS the last byte is alpha.
+        (self.repo / "colors.xml").write_text(
+            '<resources><color name="green">#8000FF00</color><color name="cyan">#FF00FFFF</color></resources>',
+            encoding="utf-8",
+        )
+        (self.repo / "colors.css").write_text("a { color: #FF00FFFF; background: #8000FF00; }", encoding="utf-8")
+        report = brand_check.run(self.repo, ROOT, "enforce", None, today=TODAY)
+        self.assertEqual(report.config_problems, [])
+        self.assertEqual(
+            [(f.path, f.value) for f in report.findings if not f.allowed_by],
+            [("colors.css", "#8000FF00"), ("colors.xml", "#FF00FFFF")],
+        )
+
     def test_older_minor_release_is_only_a_warning(self) -> None:
         tokens = self.repo / "src" / "brand" / "tokens.css"
         major = kitlib.kit_version(kitlib.load_tokens()).split(".")[0]
@@ -176,6 +196,8 @@ class ParsingTest(unittest.TestCase):
             self.assertEqual(brand_check.parse_colour(literal), expected, literal)
         self.assertIsNone(brand_check.parse_colour("rgb(var(--x), 1)"))
         self.assertEqual(brand_check.parse_colour("#FF0F766E", argb=True), "#0f766e")
+        self.assertEqual(brand_check.parse_colour("#F0F0", argb=True), "#00ff00")
+        self.assertEqual(brand_check.parse_colour("#F0F0"), "#ff00ff")
 
     def test_issue_references_in_test_titles_are_not_colours(self) -> None:
         scanner = brand_check.Scanner(brand_check.Kit(ROOT), brand_check.Config(None, TODAY), ROOT)

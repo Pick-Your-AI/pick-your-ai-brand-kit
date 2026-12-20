@@ -38,6 +38,16 @@ class AdoptersTest(unittest.TestCase):
         self.assertEqual(report["listed_without_kit_files"], ["docs"])
         self.assertNotIn("secret", json.dumps(report))
 
+    def test_private_repository_must_be_listed_only_by_id(self):
+        vendors = {7: {"name": "example-docs", "private": True, "vendors": True}}
+        for ids in ([], [7]):
+            with self.subTest(ids=ids):
+                report = ca.compare({"repositories": ["Example-Docs"], "private_repository_ids": ids}, vendors)
+                self.assertEqual(report["misplaced"], ["private repository ID 7: list it by ID only"])
+                self.assertNotIn("example-docs", json.dumps(report).lower())
+        by_id = ca.compare({"repositories": [], "private_repository_ids": [7]}, vendors)
+        self.assertFalse(any(by_id.values()))
+
     def test_public_repository_listed_by_id_is_misplaced(self):
         report = ca.compare({"repositories": [], "private_repository_ids": [1]},
                             {1: {"name": "site", "private": False, "vendors": True}})
