@@ -177,6 +177,27 @@ class ParsingTest(unittest.TestCase):
         self.assertIsNone(brand_check.parse_colour("rgb(var(--x), 1)"))
         self.assertEqual(brand_check.parse_colour("#FF0F766E", argb=True), "#0f766e")
 
+    def test_issue_references_in_test_titles_are_not_colours(self) -> None:
+        scanner = brand_check.Scanner(brand_check.Kit(ROOT), brand_check.Config(None, TODAY), ROOT)
+        script = """describe('contract generator inventory (#450)', () => {
+  test("INDEX.md (vocabulary index, #382)", () => {
+    const accent = "#450";
+    const gradient = 'linear-gradient(#123, #382)';
+    const label = 'Swatch (#123)';
+  });
+  it('renders #383 (#450)', () => expect(accent).toBe("#383"));
+});"""
+        scanner.scan_script("inventory.test.ts", script)
+        self.assertEqual(
+            [(f.line, f.value) for f in scanner.findings],
+            [(3, "#450"), (4, "#123"), (4, "#382"), (5, "#123"), (7, "#383"), (7, "#383")],
+        )
+
+    def test_similar_text_in_a_regular_script_is_still_checked(self) -> None:
+        scanner = brand_check.Scanner(brand_check.Kit(ROOT), brand_check.Config(None, TODAY), ROOT)
+        scanner.scan_script("legend.ts", "describe('Swatch (#450)', render);")
+        self.assertEqual([f.value for f in scanner.findings], ["#450"])
+
     def test_globs(self) -> None:
         rx = brand_check.glob_to_regex
         self.assertTrue(rx("**/fixtures/**").match("tests/fixtures/a.css"))

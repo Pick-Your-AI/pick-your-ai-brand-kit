@@ -166,6 +166,11 @@ LOGO_NAME_RE = re.compile(
     re.IGNORECASE,
 )
 STRING_RE = re.compile(r"'(?:[^'\\\n]|\\.)*'|\"(?:[^\"\\\n]|\\.)*\"|`(?:[^`\\]|\\.)*`", re.DOTALL)
+# A trailing issue number in a test title, such as describe('Inventory (#450)', ...).
+TEST_TITLE_ISSUE_RE = re.compile(
+    r'''^([ \t]*(?:describe|it|test)\(\s*(['"`])[^'"`\n]+ \((?:[\w -]+, )?)#(?=[0-9]+\)\2\s*,)''',
+    re.MULTILINE,
+)
 STYLE_BLOCK_RE = re.compile(r"(<style\b[^>]*>)(.*?)</style>", re.IGNORECASE | re.DOTALL)
 STYLE_ATTR_RE = re.compile(r"\bstyle\s*=\s*(\"[^\"]*\"|'[^']*')", re.IGNORECASE)
 SVG_ATTR_RE = re.compile(r"\b(" + "|".join(SVG_COLOUR_ATTRS) + r")\s*=\s*(\"[^\"]*\"|'[^']*')", re.IGNORECASE)
@@ -582,6 +587,9 @@ class Scanner:
 
     def scan_script(self, rel: str, text: str, base: int = 0, source: str | None = None) -> None:
         source = text if source is None else source
+        if Path(rel).stem.endswith((".test", ".spec")):
+            # Mask only the hash so all other colours keep their original positions.
+            text = TEST_TITLE_ISSUE_RE.sub(r"\1 ", text)
         for match in STRING_RE.finditer(text):
             body = match.group(0)[1:-1]
             for pos, literal, rgb in colours_in_value(body, None):
