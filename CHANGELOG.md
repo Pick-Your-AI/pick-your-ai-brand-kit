@@ -2,18 +2,30 @@
 
 All notable changes to the brand kit. Versions follow semantic versioning: patch for fixes that change no token value, minor for new tokens or changed values, major for renamed or removed tokens or a changed logo. Pin by tag (`v1.0.0`) or by major (`v1`).
 
-## [Unreleased]
+## [1.0.2] - 2026-12-20
 
 ### Added
 
-- `scripts/enforce_rollout.py`: dry-run-by-default readiness report for moving each adopting repository from warn to enforce mode under decision 0005 (30 days in warn mode, adoption issue closed, no errors in enforce mode). It can open "switch to enforce" pull requests and then add `brand-check` as a required check to public repositories' rulesets ([#22](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/issues/22)).
-- `pick-your-ai-asset-discovery` in `adopters.json`: its dashboard vendors `tokens.css` and `fonts.css`, so releases open pin-bump pull requests there too.
+- `scripts/enforce_rollout.py`: dry-run-by-default readiness report for moving each adopting repository from warn to enforce mode under decision 0005 (30 days in warn mode, adoption issue closed, no errors in enforce mode). It can open "switch to enforce" pull requests and then add `brand-check` as a required check to public repositories' rulesets ([#22](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/issues/22), [#35](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/35)).
+- `pick-your-ai-asset-discovery` in `adopters.json`: its dashboard vendors `tokens.css` and `fonts.css`, so releases open pin-bump pull requests there too ([#37](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/37)).
+- `CONTRIBUTING.md`: repository contribution guide ([#52](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/52)).
+- `graphics/team-avatars/`: archived public GitHub team avatars and manifest ([#54](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/54)).
+
+### Changed
+
+- `.github/workflows/release.yml`: cover every kit vendor in releases, move pin-bump branches to `contrib/brand-kit/v$VERSION`, and fail visibly when updater App credentials are missing ([#37](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/37)); migrate `actions/create-github-app-token` to v3.4.0 (Node.js 24) ([#36](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/36)); add `timeout-minutes: 10` to the `release`, `pin-bump-credential`, and `pin-bump` jobs ([#50](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/issues/50)).
+- `.github/workflows/kit-check.yml` and `.github/workflows/brand-check.yml`: add concurrency, job timeouts, and pip caching ([#48](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/48)).
+- `.github/workflows/pullfrog.yml`: pin workflow actions to full commit SHAs ([#53](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/53)).
+- `AGENTS.md`: link the published escalation route ([#43](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/43)).
+- Showcase `README.md`, icon, banner, and card refreshed for Pick Your AI ([#49](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/49)).
 
 ### Fixed
 
 - `adopters.json` uses the current names of two renamed adopters, `pick-your-ai-knowledge-base` and `pick-your-ai-asset-discovery`, so release pin-bumps request App tokens for names that exist ([#45](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/45)).
-- `.gitattributes`: pin `*.svg` to `text eol=lf` so Windows checkouts with `core.autocrlf=true` preserve LF line endings and raw-byte SHA-256 checksums in `logo/checksums.txt` ([#44](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/issues/44)). Existing Windows clones keep CRLF until refreshed with `git rm --cached -r . && git reset --hard`.
+- `.gitattributes`: pin `*.svg` to `text eol=lf` so Windows checkouts with `core.autocrlf=true` preserve LF line endings and raw-byte SHA-256 checksums in `logo/checksums.txt` ([#44](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/issues/44), [#46](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/46)). Existing Windows clones keep CRLF until refreshed with `git rm --cached -r . && git reset --hard`.
 - `scripts/vendor.py`: contain kit source paths resolved from vendored file headers within the kit root and reject traversal, absolute paths, and symlinked components ([#47](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/47)).
+- `scripts/brand_check.py`: preserve leading dots in ignore and exception path globs ([#55](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/55)).
+- `scripts/brand_check.py`: ignore trailing GitHub issue numbers in `.test`/`.spec` test titles during colour checks ([#56](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/56)).
 
 ## [1.0.1] - 2026-12-10
 
