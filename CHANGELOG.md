@@ -26,6 +26,8 @@ All notable changes to the brand kit. Versions follow semantic versioning: patch
 - `scripts/vendor.py`: contain kit source paths resolved from vendored file headers within the kit root and reject traversal, absolute paths, and symlinked components ([#47](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/47)).
 - `scripts/brand_check.py`: preserve leading dots in ignore and exception path globs ([#55](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/55)).
 - `scripts/brand_check.py`: ignore trailing GitHub issue numbers in `.test`/`.spec` test titles during colour checks ([#56](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/56)).
+- `scripts/brand_check.py`: apply file-type alpha position (ARGB for Android XML, RGBA for CSS) when evaluating colour exceptions and 4-digit hex tokens ([#57](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/57)).
+- `scripts/check_adopters.py`: flag private repositories listed by name in `adopters.json` without disclosing private repository names ([#58](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/pull/58)).
 
 ## [1.0.1] - 2026-12-10
 
