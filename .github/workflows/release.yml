@@ -28,6 +28,7 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     outputs:
@@ -80,6 +81,7 @@ jobs:
     needs: release
     if: ${{ vars.BRAND_KIT_APP_ID == '' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Report adopters left on the previous version
         env:
@@ -95,6 +97,7 @@ jobs:
     needs: release
     if: ${{ vars.BRAND_KIT_APP_ID != '' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
