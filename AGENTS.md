@@ -12,6 +12,7 @@ How agents and contributors use, and change, the Pick Your AI brand kit. Read th
 | Logo files and their rules | [`logo/`](logo/README.md) |
 | Name, wording and boilerplate | [`name-and-usage.md`](name-and-usage.md), [`voice-and-tone.md`](voice-and-tone.md), [`boilerplate.md`](boilerplate.md) |
 | Illustrations and generated images | [`imagery.md`](imagery.md) |
+| Where a term is defined | [`INDEX.md`](INDEX.md) |
 | The CI check other repositories run | [`.github/workflows/brand-check.yml`](.github/workflows/brand-check.yml), [`scripts/brand_check.py`](scripts/brand_check.py), [`templates/`](templates/) |
 
 **Pin a version.** Use files from a release tag (`v1.0.0`), never from `main`. Vendored copies keep their first-line header (`/*! pick-your-ai-brand-kit v1.0.0 | …`); `brand-check` and the release pull requests rely on it. See [`tokens/README.md`](tokens/README.md#using-the-tokens).
