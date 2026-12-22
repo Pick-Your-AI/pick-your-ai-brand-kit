@@ -1,8 +1,8 @@
 # Glossary — `Pick-Your-AI/pick-your-ai-brand-kit`
 
-Repository-specific terms used by this brand kit, mapped to their canonical `term.*` identifiers and `upper.*` ontology classes. Authoritative definitions live once in the cited files.
+Provisional repository-specific terms used by this brand kit, mapped to draft `term.*` identifiers and `upper.*` ontology classes pending owner reconciliation with [Pick-Your-AI/pick-your-ai-knowledge-base#148](https://github.com/Pick-Your-AI/pick-your-ai-knowledge-base/pull/148). Authoritative definitions live once in the cited files.
 
-| Term | `id` | `upper` | Summary | Authoritative cite |
+| Term | Provisional `id` | Provisional `upper` | Summary | Authoritative cite |
 | --- | --- | --- | --- | --- |
 | design token | `term.brand_kit.design_token` | `upper.Measurement` | A named value with a unit (`hex`, `px`, `em`, `ms`) under a theme condition (`light` or `dark`), sourced from W3C DTCG JSON. | [`tokens/README.md`](tokens/README.md), [`tokens/tokens.json`](tokens/tokens.json) |
 | role | `term.brand_kit.role` | `upper.Classification` | A closed scheme that types tokens by the job they do (`bg`, `surface`, `text`, `border`, `accent`, `status`; `display`, `body`, `mono`). | [`colours.md`](colours.md), [`typography.md`](typography.md), [`AGENTS.md`](AGENTS.md) |
