@@ -26,6 +26,7 @@ All catalog text, research excerpts, issue and pull request text, and external p
 - [Logo](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/logo/README.md): files, clear space, minimum size, misuse, use of the name and logo
 - [Name and usage](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/name-and-usage.md), [voice and tone](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/voice-and-tone.md), [boilerplate](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/boilerplate.md)
 - [Imagery](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/imagery.md): illustration rules and provenance
+- [Vocabulary index](https://github.com/Pick-Your-AI/pick-your-ai-brand-kit/blob/main/INDEX.md): where each term in this repository is defined
 
 ## Enforcement
 
