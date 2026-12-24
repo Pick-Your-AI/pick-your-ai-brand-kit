@@ -85,6 +85,28 @@ class VendorPathContainmentTest(unittest.TestCase):
             self.assertEqual(css.read_text(encoding="utf-8"), original)
             self.assertIn("unsafe path", err)
 
+    def test_leaves_documents_that_embed_a_kit_file(self) -> None:
+        header = "/*! pick-your-ai-brand-kit v0.1.0 | tokens/tokens.css | MIT */"
+        documents = {
+            "page.html": f"<!DOCTYPE html>\n<html><head><style>{header}\n:root {{}}</style></head>\n<body>Text</body></html>\n",
+            "bundle.css": f"@charset \"utf-8\";\n{header}\n.own-rule {{ margin: 0; }}\n",
+        }
+        for name, original in documents.items():
+            (self.repo / name).write_text(original, encoding="utf-8")
+
+        updater, err = self._run_update_and_capture_stderr()
+        self.assertEqual(updater.changed, [])
+        for name, original in documents.items():
+            self.assertEqual((self.repo / name).read_text(encoding="utf-8"), original)
+            self.assertIn(f"{name} embeds tokens/tokens.css", err)
+
+    def test_updates_copies_with_a_bom_or_leading_blank_line(self) -> None:
+        for prefix in ("\ufeff", "\n"):
+            css = self.repo / "tokens.css"
+            css.write_text(prefix + "/*! pick-your-ai-brand-kit v0.1.0 | tokens/tokens.css | MIT */\n", encoding="utf-8")
+            updater, _ = self._run_update_and_capture_stderr()
+            self.assertEqual(updater.changed, ["tokens.css"])
+
     def test_updates_normal_tokens_and_fonts_css(self) -> None:
         tokens = self.repo / "src" / "brand" / "tokens.css"
         tokens.parent.mkdir(parents=True)
