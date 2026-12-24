@@ -1,8 +1,9 @@
 """Copy or update brand kit files in another repository.
 
-Update mode (default) finds files that carry the kit header
+Update mode (default) finds files that start with the kit header
 (`/*! pick-your-ai-brand-kit vX.Y.Z | tokens/tokens.css | ...`) and replaces each with
-this kit checkout's version. When fonts/fonts.css is replaced, the font files next to it
+this kit checkout's version. A file that only embeds a kit file, such as a built HTML
+page, is reported and left unchanged. When fonts/fonts.css is replaced, the font files next to it
 are refreshed too. Logo files whose checksum is listed in logo/retired-checksums.txt are
 replaced by the current file of the same name. On a new major version, callers of the
 reusable workflow (`brand-check.yml@vN`, `kit-ref: vN`) move to the new major.
@@ -33,6 +34,7 @@ FONT_FILES = ("space-grotesk-var.woff2", "dm-sans-var.woff2", "ibm-plex-mono-400
 FONT_LICENCES = ("OFL-SpaceGrotesk.txt", "OFL-DMSans.txt", "OFL-IBMPlexMono.txt")
 WORKFLOW_RE = re.compile(r"(pick-your-ai-brand-kit/\.github/workflows/brand-check\.yml@)v(\d+)\b")
 KIT_REF_RE = re.compile(r"(kit-ref:\s*)v(\d+)\b")
+KIT_COPY_RE = re.compile(r"\ufeff?\s*/\*!?\s*pick-your-ai-brand-kit v")
 
 
 class Vendor:
@@ -94,11 +96,15 @@ class Vendor:
 
     def update_vendored(self, path: Path) -> None:
         try:
-            head = "\n".join(path.read_text(encoding="utf-8").splitlines()[:3])
+            text = path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             return
-        match = brand_check.HEADER_RE.search(head)
+        match = brand_check.HEADER_RE.search("\n".join(text.splitlines()[:3]))
         if not match:
+            return
+        # Only a copy of a kit file starts with the header. A page that embeds one has its own content.
+        if not KIT_COPY_RE.match(text):
+            print(f"warning: {path.relative_to(self.repo)} embeds {match.group(4)}; rebuild it instead", file=sys.stderr)
             return
         kind = match.group(4)
         source = self._resolve_kit_source(kind)
