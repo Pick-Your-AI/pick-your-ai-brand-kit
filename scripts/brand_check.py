@@ -600,7 +600,9 @@ class Scanner:
                 self.colour(rel, source, base + match.start() + 1, pos, literal, rgb)
 
     def scan_xml(self, rel: str, text: str) -> None:
-        for pos, literal, rgb in colours_in_value(text, None, argb=True):
+        # A comment can hold an issue number such as #104. Blank it out and keep the line numbers.
+        stripped = re.sub(r"<!--.*?-->", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text, flags=re.DOTALL)
+        for pos, literal, rgb in colours_in_value(stripped, None, argb=True):
             self.colour(rel, text, 0, pos, literal, rgb)
 
     def scan_colorset(self, rel: str, text: str) -> None:
