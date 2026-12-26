@@ -83,11 +83,18 @@ def producer_run(record):
     return None
 
 
-def verified_previous_check(record, run_id, c):
+def verified_previous_check(record, run_id, c, *, attempt=None, allow_failed_job=False):
     from pullfrog_context import logged_review
 
-    jobs = request("GET", f"actions/runs/{run_id}/jobs?per_page=100")["jobs"]
-    entries = [j for j in jobs if j["name"] == "Register final review" and j["conclusion"] == "success"]
+    path = f"actions/runs/{run_id}"
+    if attempt is not None:
+        require(re.fullmatch(r"[1-9][0-9]*", attempt) is not None, "Invalid registration attempt")
+        path += f"/attempts/{attempt}"
+    jobs = request("GET", f"{path}/jobs?per_page=100")["jobs"]
+    entries = [j for j in jobs if j["name"] == "Register final review" and (
+        j["conclusion"] == "success" or (allow_failed_job and j.get("status") == "completed"
+        and any(s.get("name") == "Register the final review check" and s.get("status") == "completed"
+                and s.get("conclusion") == "success" for s in j.get("steps", []))))]
     if len(entries) != 1:
         return False
     response = subprocess.run(["gh", "api", "--allow-escape-sequences", f"repos/{REPO}/actions/jobs/{entries[0]['id']}/logs"],
@@ -128,6 +135,7 @@ def start():
     print(f"Final candidate evidence: {check['id']} {ext}")
     output("packet_digest", packet_digest())
     output("check_id", str(check["id"]))
+    output("registration_attempt", ATTEMPT)
     output("head", c["head_sha"])
     output("base", c["base_sha"])
     output("cached", "false")
@@ -425,7 +433,9 @@ def finish():
         from pullfrog_context import repository_review_focus
 
         candidate["repository_review_focus"] = repository_review_focus()
-        require(verified_previous_check(check, RUN, candidate), "Unverified check registration")
+        require(verified_previous_check(check, RUN, candidate,
+                                        attempt=os.environ["REGISTRATION_ATTEMPT"],
+                                        allow_failed_job=True), "Unverified check registration")
     else:
         raise ValueError("Check belongs to another workflow run")
     try:

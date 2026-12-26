@@ -37,6 +37,7 @@ jobs:
       head: ${{ steps.register.outputs.head }}
       base: ${{ steps.register.outputs.base }}
       check_id: ${{ steps.register.outputs.check_id }}
+      registration_attempt: ${{ steps.register.outputs.registration_attempt }}
       artifact_id: ${{ steps.freeze.outputs.artifact-id }}
       packet_digest: ${{ steps.register.outputs.packet_digest }}
       cached: ${{ steps.register.outputs.cached }}
@@ -52,6 +53,7 @@ jobs:
             /.github/scripts/pullfrog_final.py
           sparse-checkout-cone-mode: false
       - id: register
+        name: Register the final review check
         env:
           PULLFROG_REVIEW_FOCUS: ${{ vars.PULLFROG_REVIEW_FOCUS }}
           GH_TOKEN: ${{ github.token }}
@@ -212,4 +214,5 @@ jobs:
           OPUS_RESULT: ${{ needs.opus.outputs.report }}
           LEAD_RESULT: ${{ needs.lead.outputs.report }}
           CHECK_ID: ${{ needs.candidate.outputs.check_id }}
+          REGISTRATION_ATTEMPT: ${{ needs.candidate.outputs.registration_attempt }}
         run: python3 .github/scripts/pullfrog_final.py finish
