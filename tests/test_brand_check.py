@@ -231,6 +231,75 @@ class ParsingTest(unittest.TestCase):
             self.assertTrue(rx(pattern).match(".github/banner.svg"), pattern)
             self.assertFalse(rx(pattern).match("github/banner.svg"), pattern)
 
+    def test_allow_expires_rejects_yaml_timestamps_and_invalid_values(self) -> None:
+        cases = (
+            "2027-02-01T00:00:00Z",
+            "2027-02-01 00:00:00",
+            '"2027-02-01T00:00:00Z"',
+            "true",
+            "20270201",
+            '"not-a-date"',
+        )
+        with tempfile.TemporaryDirectory() as folder:
+            config = Path(folder) / ".brand-check.yml"
+            for raw in cases:
+                with self.subTest(expires=raw):
+                    config.write_text(
+                        "allow:\n  - check: colour\n    paths: ['a.css']\n    values: ['#123456']\n    reason: r\n"
+                        f"    issue: https://example.org/1\n    approved_by: '@x'\n    expires: {raw}\n",
+                        encoding="utf-8",
+                    )
+                    parsed = brand_check.Config(config, TODAY)
+                    self.assertEqual(parsed.allow, [])
+                    self.assertEqual(len(parsed.problems), 1)
+                    self.assertEqual(parsed.problems[0].check, "config")
+                    self.assertIn("expires must be a date (YYYY-MM-DD)", parsed.problems[0].message)
+
+    def test_allow_expires_accepts_yaml_date_and_quoted_iso_date(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            config = Path(folder) / ".brand-check.yml"
+            for raw in ("2027-02-01", '"2027-02-01"'):
+                with self.subTest(expires=raw):
+                    config.write_text(
+                        "allow:\n  - check: colour\n    paths: ['a.css']\n    values: ['#123456']\n    reason: r\n"
+                        f"    issue: https://example.org/1\n    approved_by: '@x'\n    expires: {raw}\n",
+                        encoding="utf-8",
+                    )
+                    parsed = brand_check.Config(config, TODAY)
+                    self.assertEqual(parsed.problems, [])
+                    self.assertEqual(len(parsed.allow), 1)
+                    finding = brand_check.Finding("colour", "a.css", 1, "#123456", "")
+                    self.assertEqual(parsed.allowing(finding), "allow entry 1")
+
+    def test_allow_yaml_timestamp_reports_config_problem_in_warn_and_enforce_modes(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            repo = Path(folder)
+            (repo / "AGENTS.md").write_text(
+                "## Brand and styling\n\nhttps://github.com/Pick-Your-AI/pick-your-ai-brand-kit\n",
+                encoding="utf-8",
+            )
+            (repo / "a.css").write_text("a { color: #123456; }\n", encoding="utf-8")
+            (repo / ".brand-check.yml").write_text(
+                "allow:\n  - check: colour\n    paths: ['a.css']\n    values: ['#123456']\n    reason: r\n"
+                "    issue: https://example.org/1\n    approved_by: '@x'\n    expires: 2027-02-01T00:00:00Z\n",
+                encoding="utf-8",
+            )
+            warn_report = brand_check.run(repo, ROOT, "warn", None, today=TODAY)
+            self.assertEqual(len(warn_report.config_problems), 1)
+            self.assertEqual(warn_report.config_problems[0].level, "warning")
+            self.assertIn("expires must be a date (YYYY-MM-DD)", warn_report.config_problems[0].message)
+            colour_findings = [f for f in warn_report.findings if f.check == "colour"]
+            self.assertEqual([(f.value, f.allowed_by) for f in colour_findings], [("#123456", None)])
+
+            enforce_report = brand_check.run(repo, ROOT, "enforce", None, today=TODAY)
+            self.assertEqual(len(enforce_report.config_problems), 1)
+            self.assertEqual(enforce_report.config_problems[0].level, "error")
+            self.assertIn("expires must be a date (YYYY-MM-DD)", enforce_report.config_problems[0].message)
+
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(brand_check.main(["--repo", str(repo), "--kit", str(ROOT), "--mode", "warn"]), 0)
+                self.assertEqual(brand_check.main(["--repo", str(repo), "--kit", str(ROOT), "--mode", "enforce"]), 1)
+
     def test_allow_entry_more_than_180_days_away_is_rejected(self) -> None:
         folder = Path(tempfile.mkdtemp())
         config = folder / ".brand-check.yml"
