@@ -27,6 +27,7 @@ import os
 import re
 import subprocess
 import sys
+from collections.abc import Iterator
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -503,6 +504,184 @@ def parse_colorset_components(components: dict, space: str = "srgb") -> str | No
     return kitlib.rgb_to_hex(tuple(c * 255.0 for c in rgb))
 
 
+# ------------------------------------------------------------------ XML tokenization
+
+
+def _is_xml_name_start(ch: str) -> bool:
+    return ch == "_" or ch == ":" or ch.isalpha()
+
+
+def _skip_xml_declaration(text: str, start: int) -> int:
+    """Return the index just past an XML declaration starting at start (e.g. <!DOCTYPE ...>)."""
+    i, n = start + 2, len(text)
+    bracket_depth = 0
+    while i < n:
+        ch = text[i]
+        if ch in ("\"", "'"):
+            end = text.find(ch, i + 1)
+            if end < 0:
+                return n
+            i = end + 1
+        elif text.startswith("<!--", i):
+            end = text.find("-->", i + 4)
+            if end < 0:
+                return n
+            i = end + 3
+        elif text.startswith("<?", i):
+            end = text.find("?>", i + 2)
+            if end < 0:
+                return n
+            i = end + 2
+        elif ch == "[":
+            bracket_depth += 1
+            i += 1
+        elif ch == "]":
+            if bracket_depth > 0:
+                bracket_depth -= 1
+            i += 1
+        elif ch == ">" and bracket_depth == 0:
+            return i + 1
+        else:
+            i += 1
+    return n
+
+
+def _skip_xml_end_tag(text: str, start: int) -> int:
+    """Return the index just past an XML end tag starting at start."""
+    i, n = start + 2, len(text)
+    while i < n:
+        ch = text[i]
+        if ch == ">":
+            return i + 1
+        if ch == "<":
+            return i
+        i += 1
+    return n
+
+
+def _read_xml_quoted(text: str, start: int, attrs: list[tuple[int, str]]) -> int:
+    val_start = start + 1
+    val_end = text.find(text[start], val_start)
+    if val_end < 0:
+        if val_start < len(text):
+            attrs.append((val_start, text[val_start:]))
+        return len(text)
+    if val_end > val_start:
+        attrs.append((val_start, text[val_start:val_end]))
+    return val_end + 1
+
+
+def _parse_xml_start_tag(text: str, start: int) -> tuple[int, list[tuple[int, str]]]:
+    """Parse an XML start tag from start and return (end_index, [(offset, value), ...])."""
+    attrs: list[tuple[int, str]] = []
+    i, n = start + 2, len(text)
+    while i < n and not text[i].isspace() and text[i] not in "/>=<\"'":
+        i += 1
+    while i < n:
+        while i < n and text[i].isspace():
+            i += 1
+        if i >= n:
+            break
+        ch = text[i]
+        if ch == ">":
+            return i + 1, attrs
+        if ch == "/":
+            if i + 1 < n and text[i + 1] == ">":
+                return i + 2, attrs
+            i += 1
+            continue
+        if ch == "<":
+            return i, attrs
+        if ch in ("\"", "'"):
+            i = _read_xml_quoted(text, i, attrs)
+            continue
+        name_start = i
+        while i < n and not text[i].isspace() and text[i] not in "=></\"'":
+            i += 1
+        if i == name_start:
+            i += 1
+            continue
+        while i < n and text[i].isspace():
+            i += 1
+        if i < n and text[i] == "=":
+            i += 1
+            while i < n and text[i].isspace():
+                i += 1
+            if i < n and text[i] in ("\"", "'"):
+                i = _read_xml_quoted(text, i, attrs)
+            else:
+                val_start = i
+                while i < n and not text[i].isspace() and text[i] not in "><\"'":
+                    if text[i] == "/" and i + 1 < n and text[i + 1] == ">":
+                        break
+                    i += 1
+                if i > val_start:
+                    attrs.append((val_start, text[val_start:i]))
+    return n, attrs
+
+
+def xml_colour_spans(text: str) -> Iterator[tuple[int, str]]:
+    """Yield (offset, value) for individual XML text, CDATA and attribute values.
+
+    Comments, processing instructions, declarations and tag syntax are skipped so
+    literal markers inside CDATA, processing instructions, declarations or
+    attributes cannot hide later colours, and url(...) filtering stays within a
+    single XML value while preserving exact source offsets.
+    """
+    i, n = 0, len(text)
+    text_start = 0
+    while i < n:
+        lt = text.find("<", i)
+        if lt < 0:
+            break
+        if text.startswith("<!--", lt):
+            if lt > text_start:
+                yield text_start, text[text_start:lt]
+            end = text.find("-->", lt + 4)
+            i = n if end < 0 else end + 3
+            text_start = i
+        elif text.startswith("<![CDATA[", lt):
+            if lt > text_start:
+                yield text_start, text[text_start:lt]
+            body_start = lt + 9
+            end = text.find("]]>", body_start)
+            if end < 0:
+                if body_start < n:
+                    yield body_start, text[body_start:]
+                i = n
+            else:
+                if end > body_start:
+                    yield body_start, text[body_start:end]
+                i = end + 3
+            text_start = i
+        elif text.startswith("<?", lt):
+            if lt > text_start:
+                yield text_start, text[text_start:lt]
+            end = text.find("?>", lt + 2)
+            i = n if end < 0 else end + 2
+            text_start = i
+        elif text.startswith("<!", lt) and lt + 2 < n and (_is_xml_name_start(text[lt + 2]) or text[lt + 2] == "["):
+            if lt > text_start:
+                yield text_start, text[text_start:lt]
+            i = _skip_xml_declaration(text, lt)
+            text_start = i
+        elif text.startswith("</", lt) and lt + 2 < n and _is_xml_name_start(text[lt + 2]):
+            if lt > text_start:
+                yield text_start, text[text_start:lt]
+            i = _skip_xml_end_tag(text, lt)
+            text_start = i
+        elif lt + 1 < n and _is_xml_name_start(text[lt + 1]):
+            if lt > text_start:
+                yield text_start, text[text_start:lt]
+            i, attrs = _parse_xml_start_tag(text, lt)
+            yield from attrs
+            text_start = i
+        else:
+            i = lt + 1
+    if n > text_start:
+        yield text_start, text[text_start:]
+
+
 # ------------------------------------------------------------------ scanning
 
 
@@ -600,8 +779,9 @@ class Scanner:
                 self.colour(rel, source, base + match.start() + 1, pos, literal, rgb)
 
     def scan_xml(self, rel: str, text: str) -> None:
-        for pos, literal, rgb in colours_in_value(text, None, argb=True):
-            self.colour(rel, text, 0, pos, literal, rgb)
+        for base, span in xml_colour_spans(text):
+            for pos, literal, rgb in colours_in_value(span, None, argb=True):
+                self.colour(rel, text, base, pos, literal, rgb)
 
     def scan_colorset(self, rel: str, text: str) -> None:
         try:

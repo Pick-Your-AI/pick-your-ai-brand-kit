@@ -149,6 +149,91 @@ class CleanRepositoryTest(unittest.TestCase):
             [("colors.css", "#8000FF00"), ("colors.xml", "#FF00FFFF")],
         )
 
+    def test_xml_comments_are_not_colours(self) -> None:
+        # The comment spans two lines, so the colour below it must still be reported on line 4.
+        (self.repo / "strings.xml").write_text(
+            "<resources>\n<!-- Android #104 (partial):\n     follows #105. -->\n"
+            '<color name="green">#FF00FF00</color>\n</resources>\n',
+            encoding="utf-8",
+        )
+        report = brand_check.run(self.repo, ROOT, "enforce", None, today=TODAY)
+        self.assertEqual(
+            [(f.check, f.path, f.line, f.value) for f in report.findings],
+            [("colour", "strings.xml", 4, "#FF00FF00")],
+        )
+
+    def test_xml_comment_markers_in_cdata_are_literal(self) -> None:
+        (self.repo / "strings.xml").write_text(
+            "<resources>\n"
+            '<string name="example"><![CDATA[<!-- #FF00FFFF -->]]></string>\n'
+            '<string name="opener"><![CDATA[<!--]]></string>\n'
+            '<color name="green">#FF00FF00</color><!-- Android #104 -->\n'
+            "</resources>\n",
+            encoding="utf-8",
+        )
+        report = brand_check.run(self.repo, ROOT, "enforce", None, today=TODAY)
+        self.assertEqual([(f.line, f.value) for f in report.findings], [(2, "#FF00FFFF"), (4, "#FF00FF00")])
+
+    def test_xml_comment_opener_in_processing_instruction_does_not_hide_colour(self) -> None:
+        (self.repo / "strings.xml").write_text(
+            "<resources>\n"
+            "<?note <!-- ?>\n"
+            '<color name="green">#FF00FF00</color>\n'
+            "<!-- Android #104 -->\n"
+            "</resources>\n",
+            encoding="utf-8",
+        )
+        report = brand_check.run(self.repo, ROOT, "enforce", None, today=TODAY)
+        self.assertEqual(
+            [(f.check, f.path, f.line, f.value) for f in report.findings],
+            [("colour", "strings.xml", 3, "#FF00FF00")],
+        )
+
+    def test_xml_url_filtering_stays_within_individual_values(self) -> None:
+        (self.repo / "strings.xml").write_text(
+            "<resources>\n"
+            '<string name="prefix">See url(foo</string>\n'
+            "<!-- Android #104 (partial) -->\n"
+            '<color name="green">#FF00FF00</color>\n'
+            '<string name="suffix">bar)</string>\n'
+            '<item a="url(open" b="#FF00FFFF" c="close)" />\n'
+            '<item style="background: url(#123456); color: #112233" />\n'
+            '<string name="ref">url(#456789)</string>\n'
+            "</resources>\n",
+            encoding="utf-8",
+        )
+        report = brand_check.run(self.repo, ROOT, "enforce", None, today=TODAY)
+        self.assertEqual(
+            [(f.check, f.path, f.line, f.value) for f in report.findings],
+            [
+                ("colour", "strings.xml", 4, "#FF00FF00"),
+                ("colour", "strings.xml", 6, "#FF00FFFF"),
+                ("colour", "strings.xml", 7, "#112233"),
+            ],
+        )
+
+    def test_xml_comment_markers_in_attributes_and_doctype_do_not_hide_colours(self) -> None:
+        (self.repo / "strings.xml").write_text(
+            "<!DOCTYPE resources [\n"
+            '  <!ENTITY opener "<!--">\n'
+            "  <!-- doctype comment ]> #104 -->\n"
+            "]>\n"
+            "<resources>\n"
+            '  <item title="<!--" label="a > b" color="#FF00FF00" />\n'
+            "  <item note='<!--' tint='#FF00FFFF' />\n"
+            "  <!-- Android #105 -->\n"
+            "</resources>\n",
+            encoding="utf-8",
+        )
+        report = brand_check.run(self.repo, ROOT, "enforce", None, today=TODAY)
+        self.assertEqual(
+            [(f.check, f.path, f.line, f.value) for f in report.findings],
+            [
+                ("colour", "strings.xml", 6, "#FF00FF00"),
+                ("colour", "strings.xml", 7, "#FF00FFFF"),
+            ],
+        )
+
     def test_older_minor_release_is_only_a_warning(self) -> None:
         tokens = self.repo / "src" / "brand" / "tokens.css"
         major = kitlib.kit_version(kitlib.load_tokens()).split(".")[0]
@@ -219,6 +304,55 @@ class ParsingTest(unittest.TestCase):
         scanner = brand_check.Scanner(brand_check.Kit(ROOT), brand_check.Config(None, TODAY), ROOT)
         scanner.scan_script("legend.ts", "describe('Swatch (#450)', render);")
         self.assertEqual([f.value for f in scanner.findings], ["#450"])
+
+    def test_xml_colour_spans_preserve_exact_line_and_column_offsets(self) -> None:
+        xml = (
+            '<?xml version="1.0" encoding="utf-8"?>\n'
+            "<?note <!-- ?>\n"
+            "<!-- multiline #104\n"
+            "     and #105 -->\n"
+            "<resources>\n"
+            '  <string name="prefix">url(foo</string><!-- ) -->\n'
+            '  <color name="green">#FF00FF00</color>\n'
+            '  <string name="suffix">bar)</string>\n'
+            '  <item title="<!--" color="#112233"\n'
+            '        accent="#445566" />\n'
+            '  <string name="raw"><![CDATA[<!-- #FF00FFFF -->]]></string>\n'
+            "</resources>\n"
+        )
+        found = []
+        for base, span in brand_check.xml_colour_spans(xml):
+            self.assertEqual(xml[base : base + len(span)], span)
+            for pos, literal, _ in brand_check.colours_in_value(span, None, argb=True):
+                offset = base + pos
+                self.assertEqual(xml[offset : offset + len(literal)], literal)
+                line = xml.count("\n", 0, offset) + 1
+                col = offset - xml.rfind("\n", 0, offset)
+                found.append((line, col, literal))
+        self.assertEqual(
+            found,
+            [
+                (7, 23, "#FF00FF00"),
+                (9, 29, "#112233"),
+                (10, 17, "#445566"),
+                (11, 36, "#FF00FFFF"),
+            ],
+        )
+
+    def test_xml_unclosed_and_malformed_constructs_preserve_visible_colours(self) -> None:
+        cases = [
+            ("<resources><color>#FF00FF00</color><!-- unclosed #104", [(1, "#FF00FF00")]),
+            ("<resources><string><![CDATA[#FF00FF00", [(1, "#FF00FF00")]),
+            ('<resources><item color="#FF00FF00', [(1, "#FF00FF00")]),
+            ("<resources><broken\n<color>#FF00FF00</color></resources>", [(2, "#FF00FF00")]),
+            ("<resources><string>a < b #FF00FF00</string></resources>", [(1, "#FF00FF00")]),
+            ("<resources><?unclosed <!-- #104", []),
+        ]
+        kit = brand_check.Kit(ROOT)
+        for xml, expected in cases:
+            scanner = brand_check.Scanner(kit, brand_check.Config(None, TODAY), ROOT)
+            scanner.scan_xml("sample.xml", xml)
+            self.assertEqual([(f.line, f.value) for f in scanner.findings], expected, xml)
 
     def test_globs(self) -> None:
         rx = brand_check.glob_to_regex
