@@ -328,7 +328,7 @@ class Config:
             except ValueError:
                 self._problem(f"{label}: expires must be a date (YYYY-MM-DD)")
                 return
-        if not isinstance(expires, dt.date):
+        if isinstance(expires, dt.datetime) or not isinstance(expires, dt.date):
             self._problem(f"{label}: expires must be a date (YYYY-MM-DD)")
             return
         if expires < today:
