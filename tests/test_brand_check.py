@@ -162,6 +162,18 @@ class CleanRepositoryTest(unittest.TestCase):
             [("colour", "strings.xml", 4, "#FF00FF00")],
         )
 
+    def test_xml_comment_markers_in_cdata_are_literal(self) -> None:
+        (self.repo / "strings.xml").write_text(
+            "<resources>\n"
+            '<string name="example"><![CDATA[<!-- #FF00FFFF -->]]></string>\n'
+            '<string name="opener"><![CDATA[<!--]]></string>\n'
+            '<color name="green">#FF00FF00</color><!-- Android #104 -->\n'
+            "</resources>\n",
+            encoding="utf-8",
+        )
+        report = brand_check.run(self.repo, ROOT, "enforce", None, today=TODAY)
+        self.assertEqual([(f.line, f.value) for f in report.findings], [(2, "#FF00FFFF"), (4, "#FF00FF00")])
+
     def test_older_minor_release_is_only_a_warning(self) -> None:
         tokens = self.repo / "src" / "brand" / "tokens.css"
         major = kitlib.kit_version(kitlib.load_tokens()).split(".")[0]
