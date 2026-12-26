@@ -23,6 +23,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -375,6 +376,27 @@ def normalise_value(value: str, argb: bool = False) -> str:
 # ------------------------------------------------------------------ colour parsing
 
 
+HUE_ANGLE_RE = re.compile(
+    r"([+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?)(deg|grad|rad|turn)?",
+    re.IGNORECASE,
+)
+
+
+def _parse_hue_degrees(raw: str) -> float | None:
+    match = HUE_ANGLE_RE.fullmatch(raw)
+    if not match:
+        return None
+    value = float(match.group(1))
+    unit = (match.group(2) or "deg").lower()
+    if unit == "turn":
+        value *= 360.0
+    elif unit == "grad":
+        value *= 0.9
+    elif unit == "rad":
+        value = math.degrees(value)
+    return value if math.isfinite(value) else None
+
+
 def parse_colour(token: str, argb: bool = False) -> str | None:
     """Return #rrggbb for a hex or functional colour, None if it is not one."""
     token = token.strip()
@@ -392,25 +414,34 @@ def parse_colour(token: str, argb: bool = False) -> str | None:
         return None
     name, args = match.group(1).lower(), match.group(2)
     parts = [p for p in re.split(r"[\s,/]+", args.strip()) if p]
-    if len(parts) < 3 or any(p.startswith("var") or p in ("none", "from") for p in parts[:3]):
+    if len(parts) < 3 or any(p.lower().startswith("var") or p.lower() in ("none", "from") for p in parts[:3]):
         return None
     try:
         if name.startswith("rgb"):
             channels = []
             for p in parts[:3]:
                 channels.append(float(p[:-1]) * 2.55 if p.endswith("%") else float(p))
+            if not all(math.isfinite(c) for c in channels):
+                return None
             return kitlib.rgb_to_hex(tuple(channels))
-        hue = float(re.sub(r"(deg|turn|rad)$", "", parts[0]))
-        if parts[0].endswith("turn"):
-            hue *= 360
-        sat = float(parts[1].rstrip("%")) / 100
-        light = float(parts[2].rstrip("%")) / 100
+        hue = _parse_hue_degrees(parts[0])
+        if hue is None:
+            return None
+        sat = float(parts[1][:-1] if parts[1].endswith("%") else parts[1]) / 100
+        light = float(parts[2][:-1] if parts[2].endswith("%") else parts[2]) / 100
     except ValueError:
         return None
+    if not (math.isfinite(sat) and math.isfinite(light)):
+        return None
+    sat = max(0.0, min(1.0, sat))
+    light = max(0.0, min(1.0, light))
+    hue %= 360.0
+    if hue >= 360.0:
+        hue = 0.0
     chroma = (1 - abs(2 * light - 1)) * sat
     x = chroma * (1 - abs((hue / 60) % 2 - 1))
     m = light - chroma / 2
-    sector = int((hue % 360) // 60)
+    sector = int(hue // 60) % 6
     r, g, b = [(chroma, x, 0), (x, chroma, 0), (0, chroma, x), (0, x, chroma), (x, 0, chroma), (chroma, 0, x)][sector]
     return kitlib.rgb_to_hex(((r + m) * 255, (g + m) * 255, (b + m) * 255))
 
