@@ -251,6 +251,233 @@ class ParsingTest(unittest.TestCase):
         scanner.scan_css("x.css", css, 0, css)
         self.assertEqual([f.value for f in scanner.findings if f.check == "font"], ["Comic Sans MS"])
 
+    def test_css_escaped_quotes_do_not_bypass_following_rules(self) -> None:
+        kit = brand_check.Kit(ROOT)
+        # Each case below returns [] on a scanner that uses str.find() for CSS strings.
+        bypass_cases = [
+            (
+                '.quote::before {\n'
+                '  content: "\\"";\n'
+                '}\n'
+                '.after {\n'
+                '  color: red;\n'
+                '  font-family: Inter, sans-serif;\n'
+                '}\n',
+                [("colour", 5, "red"), ("font", 6, "Inter")],
+            ),
+            (
+                "[data-label='it\\'s'] {\n"
+                "  color: #ff00ff;\n"
+                "  background: red;\n"
+                "  font-family: Inter, sans-serif;\n"
+                "}\n",
+                [("colour", 2, "#ff00ff"), ("colour", 3, "red"), ("font", 4, "Inter")],
+            ),
+            (
+                '[data-quote="\\""] {\n'
+                '  color: #ff0000;\n'
+                '  font-family: Lato, sans-serif;\n'
+                '}\n',
+                [("colour", 2, "#ff0000"), ("font", 3, "Lato")],
+            ),
+        ]
+        for snippet, expected in bypass_cases:
+            scanner = brand_check.Scanner(kit, brand_check.Config(None, TODAY), ROOT)
+            scanner.scan_css("bypass.css", snippet, 0, snippet)
+            self.assertEqual([(f.check, f.line, f.value) for f in scanner.findings], expected, snippet)
+
+        css = (
+            '.quote::before {\n'
+            '  content: "\\"";\n'
+            '  color: #ff0000;\n'
+            '}\n'
+            ".note[data-label='it\\'s'] {\n"
+            "  color: #ff00ff;\n"
+            "  font-family: Inter, sans-serif;\n"
+            "}\n"
+            '.tricky::before {\n'
+            '  content: "\\"; } .fake { color: green; }";\n'
+            '  color: #123456;\n'
+            '}\n'
+            '.foo\\"bar {\n'
+            '  color: #654321;\n'
+            '}\n'
+            ".baz\\'qux {\n"
+            "  font-family: Lato, sans-serif;\n"
+            "}\n"
+        )
+        scanner = brand_check.Scanner(kit, brand_check.Config(None, TODAY), ROOT)
+        scanner.scan_css("styles.css", css, 0, css)
+        self.assertEqual(
+            [(f.check, f.line, f.value) for f in scanner.findings],
+            [
+                ("colour", 3, "#ff0000"),
+                ("colour", 6, "#ff00ff"),
+                ("font", 7, "Inter"),
+                ("colour", 11, "#123456"),
+                ("colour", 14, "#654321"),
+                ("font", 17, "Lato"),
+            ],
+        )
+
+        html = (
+            "<html>\n"
+            "  <style>\n"
+            '    .q::before { content: "\\""; }\n'
+            "    .bad { color: red; font-family: Inter, sans-serif; }\n"
+            "  </style>\n"
+            "  <div style=\"content: '\\''; color: #00ff00\">x</div>\n"
+            "</html>\n"
+        )
+        markup_scanner = brand_check.Scanner(kit, brand_check.Config(None, TODAY), ROOT)
+        markup_scanner.scan_markup("page.html", html)
+        self.assertEqual(
+            [(f.check, f.line, f.value) for f in markup_scanner.findings],
+            [
+                ("colour", 4, "red"),
+                ("font", 4, "Inter"),
+                ("colour", 6, "#00ff00"),
+            ],
+        )
+
+    def test_css_escaped_backslash_and_multiline_strings_preserve_exact_offsets(self) -> None:
+        kit = brand_check.Kit(ROOT)
+        css = (
+            '.bs::before {\n'
+            '  content: "\\\\";\n'
+            '  color: #112233;\n'
+            '  font-family: Inter, sans-serif;\n'
+            '}\n'
+            ".bs-single::before {\n"
+            "  content: '\\\\';\n"
+            "  color: red;\n"
+            "}\n"
+            '.triple::before { content: "\\\\\\""; color: #223344; }\n'
+            '.quad::before { content: "\\\\\\\\"; color: #334455; }\n'
+            '.multi::before {\n'
+            '  content: "first;\\\n'
+            'second; color: blue";\n'
+            '  color: #445566;\n'
+            '  font-family: Lato, sans-serif;\n'
+            '}\n'
+            '.hex::before {\n'
+            '  content: "\\22";\n'
+            '  color: #556677;\n'
+            '}\n'
+            '.hexnl::before {\n'
+            '  content: "\\22\n'
+            'more; color: orange";\n'
+            '  color: #667788;\n'
+            '}\n'
+            '.comment-in-str::before {\n'
+            '  content: "/*";\n'
+            '  color: #778899;\n'
+            '}\n'
+            '/* real comment #c0ffee */\n'
+            '.after-comment { color: #8899aa; }\n'
+        )
+        positions: list[tuple[int, int, str]] = []
+
+        class RecordingScanner(brand_check.Scanner):
+            def colour(self, rel: str, source: str, base: int, pos: int, literal: str, rgb: str) -> None:
+                offset = base + pos
+                if rgb not in self.kit.palette:
+                    if source[offset : offset + len(literal)] != literal:
+                        raise AssertionError(f"offset mismatch for {literal!r}: {source[offset : offset + len(literal)]!r}")
+                    line = source.count("\n", 0, offset) + 1
+                    col = offset - source.rfind("\n", 0, offset)
+                    positions.append((line, col, literal))
+                super().colour(rel, source, base, pos, literal, rgb)
+
+        scanner = RecordingScanner(kit, brand_check.Config(None, TODAY), ROOT)
+        scanner.scan_css("offsets.css", css, 0, css)
+        self.assertEqual(
+            positions,
+            [
+                (3, 10, "#112233"),
+                (8, 10, "red"),
+                (10, 43, "#223344"),
+                (11, 41, "#334455"),
+                (15, 10, "#445566"),
+                (20, 10, "#556677"),
+                (25, 10, "#667788"),
+                (29, 10, "#778899"),
+                (32, 25, "#8899aa"),
+            ],
+        )
+        self.assertEqual(
+            [(f.line, f.value) for f in scanner.findings if f.check == "font"],
+            [(4, "Inter"), (16, "Lato")],
+        )
+
+        crlf = (
+            '.crlf::before {\r\n'
+            '  content: "first;\\\r\n'
+            'second; color: green";\r\n'
+            '  color: #123456;\r\n'
+            '  font-family: Inter, sans-serif;\r\n'
+            '}\r\n'
+        )
+        crlf_scanner = brand_check.Scanner(kit, brand_check.Config(None, TODAY), ROOT)
+        crlf_scanner.scan_css("crlf.css", crlf, 0, crlf)
+        self.assertEqual(
+            [(f.check, f.line, f.value) for f in crlf_scanner.findings],
+            [("colour", 4, "#123456"), ("font", 5, "Inter")],
+        )
+
+    def test_css_unclosed_string_terminates_at_unescaped_newline(self) -> None:
+        kit = brand_check.Kit(ROOT)
+        css = (
+            '.broken::before {\n'
+            '  content: "unclosed\n'
+            '}\n'
+            '.after {\n'
+            '  color: #ff0000;\n'
+            '  font-family: Inter, sans-serif;\n'
+            '}\n'
+            '.escaped-bs-then-nl::before {\n'
+            '  content: "\\\\\n'
+            '";\n'
+            '}\n'
+            '.after-bs {\n'
+            '  color: red;\n'
+            '}\n'
+        )
+        scanner = brand_check.Scanner(kit, brand_check.Config(None, TODAY), ROOT)
+        scanner.scan_css("unclosed.css", css, 0, css)
+        self.assertEqual(
+            [(f.check, f.line, f.value) for f in scanner.findings],
+            [
+                ("colour", 5, "#ff0000"),
+                ("font", 6, "Inter"),
+                ("colour", 13, "red"),
+            ],
+        )
+
+        for trailing in ('.a { color: #112233; content: "\\', '.a { color: #112233; content: "\\\\'):
+            eof_scanner = brand_check.Scanner(kit, brand_check.Config(None, TODAY), ROOT)
+            eof_scanner.scan_css("eof.css", trailing, 0, trailing)
+            self.assertEqual([(f.line, f.value) for f in eof_scanner.findings], [(1, "#112233")], trailing)
+
+        scss = (
+            '.s::before {\n'
+            '  content: "line1;\\\n'
+            '// not a comment";\n'
+            '  color: #abcdef;\n'
+            '}\n'
+            '.u::before {\n'
+            '  content: "unclosed\n'
+            '// #c0ffee real comment\n'
+            '}\n'
+            '.after { color: #fedcba; }\n'
+        )
+        scss_scanner = brand_check.Scanner(kit, brand_check.Config(None, TODAY), ROOT)
+        scss_scanner.scan_css("sample.scss", scss, 0, scss)
+        self.assertEqual(
+            [(f.check, f.line, f.value) for f in scss_scanner.findings],
+            [("colour", 4, "#abcdef"), ("colour", 10, "#fedcba")],
+        )
+
     def test_apple_colorset_parsing_and_filtering(self) -> None:
         repo = Path(tempfile.mkdtemp(prefix="brand-check-colorset-"))
         try:
