@@ -518,16 +518,96 @@ class Scanner:
             self.findings.append(Finding(check, path, line, value, message))
 
     # --- colour and font in CSS declarations
+    @staticmethod
+    def _end_css_string(text: str, start: int) -> int:
+        """Return the index just past a CSS quoted string starting at start."""
+        quote = text[start]
+        i, n = start + 1, len(text)
+        while i < n:
+            ch = text[i]
+            if ch == quote:
+                return i + 1
+            if ch == "\\":
+                if i + 1 >= n:
+                    return n
+                nxt = text[i + 1]
+                if nxt == "\r" and i + 2 < n and text[i + 2] == "\n":
+                    i += 3
+                elif nxt in "0123456789abcdefABCDEF":
+                    j = i + 2
+                    limit = min(n, i + 7)
+                    while j < limit and text[j] in "0123456789abcdefABCDEF":
+                        j += 1
+                    if j < n:
+                        if text[j] == "\r" and j + 1 < n and text[j + 1] == "\n":
+                            j += 2
+                        elif text[j] in " \t\n\r\f":
+                            j += 1
+                    i = j
+                else:
+                    i += 2
+                continue
+            if ch in "\n\r\f":
+                return i
+            i += 1
+        return n
+
+    @classmethod
+    def _strip_css_comments(cls, text: str, line_comments: bool) -> str:
+        """Mask CSS comments with spaces while keeping line/column offsets intact."""
+        if "/*" not in text and (not line_comments or "//" not in text):
+            return text
+        out: list[str] = []
+        chunk_start, i, n = 0, 0, len(text)
+        line_start = True
+        while i < n:
+            ch = text[i]
+            if ch == "/" and i + 1 < n and text[i + 1] == "*":
+                out.append(text[chunk_start:i])
+                end = text.find("*/", i + 2)
+                stop = n if end < 0 else end + 2
+                comment = text[i:stop]
+                out.append(re.sub(r"[^\r\n]", " ", comment))
+                if "\n" in comment:
+                    line_start = True
+                i = chunk_start = stop
+                continue
+            if line_comments and line_start and ch == "/" and i + 1 < n and text[i + 1] == "/":
+                out.append(text[chunk_start:i])
+                end = text.find("\n", i + 2)
+                stop = n if end < 0 else end
+                if stop > i and text[stop - 1] == "\r":
+                    stop -= 1
+                out.append(" " * (stop - i))
+                line_start = False
+                i = chunk_start = stop
+                continue
+            if ch in "\"'":
+                i = cls._end_css_string(text, i)
+                line_start = False
+                continue
+            if ch == "\\" and i + 1 < n and text[i + 1] not in "\n\r\f":
+                i += 2
+                line_start = False
+                continue
+            if ch == "\n":
+                line_start = True
+            elif ch not in " \t\r\f":
+                line_start = False
+            i += 1
+        out.append(text[chunk_start:])
+        return "".join(out)
+
     def scan_css(self, rel: str, text: str, base: int, source: str) -> None:
-        stripped = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text, flags=re.DOTALL)
-        if rel.endswith((".scss", ".sass", ".less")):
-            stripped = re.sub(r"(?m)^(\s*)//.*$", lambda m: m.group(1) + " " * (len(m.group(0)) - len(m.group(1))), stripped)
+        stripped = self._strip_css_comments(text, rel.lower().endswith((".scss", ".sass", ".less")))
         start, i, n = 0, 0, len(stripped)
         while i < n:
             ch = stripped[i]
             if ch in "\"'":
-                end = stripped.find(ch, i + 1)
-                i = n if end < 0 else end + 1
+                i = self._end_css_string(stripped, i)
+                continue
+            if ch == "\\" and i + 1 < n and stripped[i + 1] not in "\n\r\f":
+                i += 2
                 continue
             if ch == "{":
                 start = i + 1
