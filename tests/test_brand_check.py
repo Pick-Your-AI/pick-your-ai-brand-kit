@@ -199,6 +199,85 @@ class ParsingTest(unittest.TestCase):
         self.assertEqual(brand_check.parse_colour("#F0F0", argb=True), "#00ff00")
         self.assertEqual(brand_check.parse_colour("#F0F0"), "#ff00ff")
 
+    def test_parse_colour_hsl_angle_units_and_edge_cases(self) -> None:
+        cases = {
+            # Brand teal (#0f766e) in all CSS angle units and mixed case
+            "hsl(175.3398deg, 77.44%, 26.08%)": "#0f766e",
+            "hsl(3.060257rad, 77.44%, 26.08%)": "#0f766e",
+            "hsl(3.060257RAD, 77.44%, 26.08%)": "#0f766e",
+            "hsl(194.8220grad, 77.44%, 26.08%)": "#0f766e",
+            "hsl(194.8220GRAD, 77.44%, 26.08%)": "#0f766e",
+            "hsl(0.487055turn, 77.44%, 26.08%)": "#0f766e",
+            "hsla(3.060257Rad, 77.44%, 26.08%, 0.5)": "#0f766e",
+            "HSL(194.8220Grad 77.44% 26.08% / 50%)": "#0f766e",
+            # Quadrant angles with uppercase and mixed-case units
+            "hsl(180DEG, 100%, 50%)": "#00ffff",
+            "hsl(200grad, 100%, 50%)": "#00ffff",
+            "hsl(200GRAD, 100%, 50%)": "#00ffff",
+            "hsl(0.5TURN, 100%, 50%)": "#00ffff",
+            "hsl(3.141593RAD, 100%, 50%)": "#00ffff",
+            "hsl(-100grad, 100%, 50%)": "#8000ff",
+            "hsl(-0.25Turn, 100%, 50%)": "#8000ff",
+            "hsl(400grad, 100%, 50%)": "#ff0000",
+            # Tiny negative hues where IEEE-754 (-x % 360.0) == 360.0
+            "hsl(-1e-17, 100%, 50%)": "#ff0000",
+            "hsl(-1e-17deg, 100%, 50%)": "#ff0000",
+            "hsl(-1e-19rad, 100%, 50%)": "#ff0000",
+            "hsl(-1e-17grad, 100%, 50%)": "#ff0000",
+            "hsl(-1e-20turn, 100%, 50%)": "#ff0000",
+            # Out-of-range finite saturation and lightness clamp cleanly
+            "hsl(0, -10%, 50%)": "#808080",
+            "hsl(0, 1e308%, 1e308%)": "#ffffff",
+        }
+        for literal, expected in cases.items():
+            self.assertEqual(brand_check.parse_colour(literal), expected, literal)
+
+        invalid = (
+            "hsl(180px, 100%, 50%)",
+            "hsl(180degrad, 100%, 50%)",
+            "hsl(deg, 100%, 50%)",
+            "hsl(nan, 100%, 50%)",
+            "hsl(inf, 100%, 50%)",
+            "hsl(1e309, 100%, 50%)",
+            "hsl(1e308turn, 100%, 50%)",
+            "hsl(1e308rad, 100%, 50%)",
+            "hsl(0, nan%, 50%)",
+            "hsl(0, 100%, inf%)",
+            "hsl(0, 100%%, 50%)",
+            "rgb(inf, 0, 0)",
+            "rgb(nan, 0, 0)",
+            "rgb(1e308%, 0, 0)",
+        )
+        for literal in invalid:
+            self.assertIsNone(brand_check.parse_colour(literal), literal)
+
+    def test_hsl_angle_units_scanned_in_css(self) -> None:
+        scanner = brand_check.Scanner(brand_check.Kit(ROOT), brand_check.Config(None, TODAY), ROOT)
+        css = (
+            ".ok {\n"
+            "  color: hsl(3.060257rad, 77.44%, 26.08%);\n"
+            "  background-color: hsl(194.8220grad, 77.44%, 26.08%);\n"
+            "}\n"
+            ".bad {\n"
+            "  color: hsl(200GRAD, 100%, 50%);\n"
+            "  background-color: hsl(180DEG, 100%, 50%);\n"
+            "  border-color: hsl(0.5TURN, 100%, 50%);\n"
+            "  outline-color: hsl(3.141593RAD, 100%, 50%);\n"
+            "  caret-color: hsl(-1e-17, 100%, 50%);\n"
+            "}\n"
+        )
+        scanner.scan_css("styles.css", css, 0, css)
+        self.assertEqual(
+            [(f.line, f.value) for f in scanner.findings],
+            [
+                (6, "hsl(200GRAD, 100%, 50%)"),
+                (7, "hsl(180DEG, 100%, 50%)"),
+                (8, "hsl(0.5TURN, 100%, 50%)"),
+                (9, "hsl(3.141593RAD, 100%, 50%)"),
+                (10, "hsl(-1e-17, 100%, 50%)"),
+            ],
+        )
+
     def test_issue_references_in_test_titles_are_not_colours(self) -> None:
         scanner = brand_check.Scanner(brand_check.Kit(ROOT), brand_check.Config(None, TODAY), ROOT)
         script = """describe('contract generator inventory (#450)', () => {
