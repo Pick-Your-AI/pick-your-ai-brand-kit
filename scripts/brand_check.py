@@ -600,7 +600,14 @@ class Scanner:
                 self.colour(rel, source, base + match.start() + 1, pos, literal, rgb)
 
     def scan_xml(self, rel: str, text: str) -> None:
-        for pos, literal, rgb in colours_in_value(text, None, argb=True):
+        # Comment markers in CDATA are literal. Mask real comments without shifting source offsets.
+        stripped = re.sub(
+            r"(?P<cdata><!\[CDATA\[.*?\]\]>)|<!--.*?-->",
+            lambda m: m.group("cdata") or " " * len(m.group(0)),
+            text,
+            flags=re.DOTALL,
+        )
+        for pos, literal, rgb in colours_in_value(stripped, None, argb=True):
             self.colour(rel, text, 0, pos, literal, rgb)
 
     def scan_colorset(self, rel: str, text: str) -> None:
