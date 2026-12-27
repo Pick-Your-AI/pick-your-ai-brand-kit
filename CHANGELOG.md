@@ -2,6 +2,12 @@
 
 All notable changes to the brand kit. Versions follow semantic versioning: patch for fixes that change no token value, minor for new tokens or changed values, major for renamed or removed tokens or a changed logo. Pin by tag (`v1.0.0`) or by major (`v1`).
 
+## [Unreleased]
+
+### Fixed
+
+- `scripts/vendor.py`: leave files that only embed a kit file, such as built HTML pages, unchanged. Release updates replaced them with the stylesheet.
+
 ## [1.0.2] - 2026-12-20
 
 ### Added
