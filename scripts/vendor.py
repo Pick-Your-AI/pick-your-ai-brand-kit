@@ -34,7 +34,7 @@ FONT_FILES = ("space-grotesk-var.woff2", "dm-sans-var.woff2", "ibm-plex-mono-400
 FONT_LICENCES = ("OFL-SpaceGrotesk.txt", "OFL-DMSans.txt", "OFL-IBMPlexMono.txt")
 WORKFLOW_RE = re.compile(r"(pick-your-ai-brand-kit/\.github/workflows/brand-check\.yml@)v(\d+)\b")
 KIT_REF_RE = re.compile(r"(kit-ref:\s*)v(\d+)\b")
-KIT_COPY_RE = re.compile(r"\ufeff?\s*/\*!?\s*pick-your-ai-brand-kit v")
+KIT_COPY_RE = re.compile(r"\ufeff?\s*/\*!?\s*" + brand_check.HEADER_RE.pattern)
 
 
 class Vendor:

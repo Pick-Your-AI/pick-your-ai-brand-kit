@@ -90,6 +90,8 @@ class VendorPathContainmentTest(unittest.TestCase):
         documents = {
             "page.html": f"<!DOCTYPE html>\n<html><head><style>{header}\n:root {{}}</style></head>\n<body>Text</body></html>\n",
             "bundle.css": f"@charset \"utf-8\";\n{header}\n.own-rule {{ margin: 0; }}\n",
+            "note.css": f"/* pick-your-ai-brand-kit vendored below */\n{header}\n.own-rule {{ margin: 0; }}\n",
+            "no-path.css": f"/* pick-your-ai-brand-kit v0.1.0 below */\n{header}\n.own-rule {{ margin: 0; }}\n",
         }
         for name, original in documents.items():
             (self.repo / name).write_text(original, encoding="utf-8")
