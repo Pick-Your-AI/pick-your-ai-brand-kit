@@ -83,11 +83,18 @@ def producer_run(record):
     return None
 
 
-def verified_previous_check(record, run_id, c):
+def verified_previous_check(record, run_id, c, *, attempt=None, allow_failed_job=False):
     from pullfrog_context import logged_review
 
-    jobs = request("GET", f"actions/runs/{run_id}/jobs?per_page=100")["jobs"]
-    entries = [j for j in jobs if j["name"] == "Register final review" and j["conclusion"] == "success"]
+    path = f"actions/runs/{run_id}"
+    if attempt is not None:
+        require(re.fullmatch(r"[1-9][0-9]*", attempt) is not None, "Invalid registration attempt")
+        path += f"/attempts/{attempt}"
+    jobs = request("GET", f"{path}/jobs?per_page=100")["jobs"]
+    entries = [j for j in jobs if j["name"] == "Register final review" and (
+        j["conclusion"] == "success" or (allow_failed_job and j.get("status") == "completed"
+        and any(s.get("name") == "Register the final review check" and s.get("status") == "completed"
+                and s.get("conclusion") == "success" for s in j.get("steps", []))))]
     if len(entries) != 1:
         return False
     response = subprocess.run(["gh", "api", "--allow-escape-sequences", f"repos/{REPO}/actions/jobs/{entries[0]['id']}/logs"],
@@ -128,6 +135,7 @@ def start():
     print(f"Final candidate evidence: {check['id']} {ext}")
     output("packet_digest", packet_digest())
     output("check_id", str(check["id"]))
+    output("registration_attempt", ATTEMPT)
     output("head", c["head_sha"])
     output("base", c["base_sha"])
     output("cached", "false")
@@ -414,15 +422,22 @@ def finish():
             and check["name"] == CHECK_NAME and check["head_sha"] == head
             and check["external_id"] == check_key(candidate), "Check identity mismatch")
     owner = producer_run(check)
-    if owner is None and check.get("details_url") == canonical_check_url(check) and not (check.get("output") or {}).get("text"):
-        # Legacy registration had no run locator. The trusted register job must
-        # attest the exact CHECK_ID on this run; a canonical URL alone is insufficient.
+    if check.get("details_url") == RUN_URL:
+        require(owner == RUN, "Check belongs to another workflow run")
+    elif check.get("details_url") == canonical_check_url(check):
+        # When GitHub normalizes details_url to the canonical check URL, mutable
+        # output.text alone cannot prove ownership; always require trusted
+        # register-job log attestation alongside any present run locator.
+        if owner is not None:
+            require(owner == RUN, "Check belongs to another workflow run")
         from pullfrog_context import repository_review_focus
 
         candidate["repository_review_focus"] = repository_review_focus()
-        require(verified_previous_check(check, RUN, candidate), "Unverified check registration")
+        require(verified_previous_check(check, RUN, candidate,
+                                        attempt=os.environ["REGISTRATION_ATTEMPT"],
+                                        allow_failed_job=True), "Unverified check registration")
     else:
-        require(owner == RUN, "Check belongs to another workflow run")
+        raise ValueError("Check belongs to another workflow run")
     try:
         c = load_packet()
         conclusion, title, summary = render(c)
